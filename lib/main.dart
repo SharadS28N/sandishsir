@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import 'app_shell.dart';
+import 'dashboard/dashboard_screen.dart';
 import 'sign_in_screen.dart';
 
 void main() {
@@ -14,7 +14,7 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      title: 'Instagram profile',
+      title: 'Classwork App',
       theme: ThemeData(
         brightness: Brightness.light,
         scaffoldBackgroundColor: Colors.white,
@@ -41,6 +41,6 @@ class _EntryScreenState extends State<EntryScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return _signedIn ? const AppShell() : SignInScreen(onSignedIn: () => setState(() => _signedIn = true));
+    return _signedIn ? const DashboardPage() : SignInScreen(onSignedIn: () => setState(() => _signedIn = true));
   }
 }
