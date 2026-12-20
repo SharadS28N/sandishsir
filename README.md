@@ -1,17 +1,31 @@
-# classwork
-
-A new Flutter project.
+# Maison Aurèle
 
 ## Getting Started
 
-This project is a starting point for a Flutter application.
+Install Flutter and connect an Android device or emulator, then run:
 
-A few resources to get you started if this is your first Flutter project:
+```powershell
+flutter pub get
+flutter run
+```
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+## Firebase Authentication
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+Firebase is currently configured for the Android app (`com.example.classwork`)
+in project `e-commerce-8f6f9`. The app supports Firebase email/password
+registration and Google sign-in.
+
+Before testing authentication in Firebase Console:
+
+1. Enable **Email/Password** and **Google** under Authentication → Sign-in
+   method, and choose a support email for the Google provider.
+2. In Project settings → Your apps → Android app, add the debug signing
+   certificate SHA-1 and SHA-256 fingerprints. From the repository's `android`
+   directory, run `.\gradlew.bat signingReport` to display them.
+3. Download the updated `google-services.json` and replace
+   `android/app/google-services.json`.
+
+The current Google Services file has no OAuth client entries, so Google sign-in
+will not work until steps 1–3 are complete. Only Android has a generated
+Firebase app configuration; additional platforms need to be configured with
+FlutterFire before they can use authentication.

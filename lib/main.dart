@@ -1,46 +1,124 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
-import 'dashboard/dashboard_screen.dart';
-import 'sign_in_screen.dart';
+import 'core/theme/luxury_theme.dart';
+import 'data/repositories/address_repository.dart';
+import 'data/repositories/auth_repository.dart';
+import 'data/repositories/cart_repository.dart';
+import 'data/repositories/catalog_repository.dart';
+import 'data/repositories/order_repository.dart';
+import 'data/repositories/wishlist_repository.dart';
+import 'data/services/firebase_bootstrap_service.dart';
+import 'viewmodels/auth_viewmodel.dart';
+import 'viewmodels/cart_viewmodel.dart';
+import 'viewmodels/catalog_viewmodel.dart';
+import 'viewmodels/order_viewmodel.dart';
+import 'viewmodels/wishlist_viewmodel.dart';
+import 'views/auth/auth_screen.dart';
+import 'views/shell/main_shell.dart';
 
-void main() {
-  runApp(const MyApp());
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await FirebaseBootstrapService.ensureInitialized();
+  runApp(const MaisonAureleApp());
 }
 
-class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+class MaisonAureleApp extends StatelessWidget {
+  const MaisonAureleApp({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      debugShowCheckedModeBanner: false,
-      title: 'Classwork App',
-      theme: ThemeData(
-        brightness: Brightness.light,
-        scaffoldBackgroundColor: Colors.white,
-        colorScheme: ColorScheme.fromSeed(
-          seedColor: Colors.black,
-          brightness: Brightness.light,
+    final authRepo = FirebaseAuthRepository();
+    final catalogRepo = FirestoreCatalogRepository();
+    final cartRepo = FirestoreCartRepository();
+    final wishlistRepo = FirestoreWishlistRepository();
+    final orderRepo = FirestoreOrderRepository();
+    final addressRepo = FirestoreAddressRepository();
+
+    return MultiProvider(
+      providers: [
+        ChangeNotifierProvider(create: (_) => AuthViewModel(authRepo)),
+        ChangeNotifierProvider(create: (_) => CatalogViewModel(catalogRepo)),
+        ChangeNotifierProvider(create: (_) => CartViewModel(cartRepo)),
+        ChangeNotifierProvider(create: (_) => WishlistViewModel(wishlistRepo)),
+        ChangeNotifierProvider(
+          create: (_) => OrderViewModel(orderRepo, addressRepo),
         ),
-        fontFamily: 'Roboto',
+      ],
+      child: MaterialApp(
+        debugShowCheckedModeBanner: false,
+        title: 'Maison Aurèle',
+        theme: LuxuryTheme.lightTheme,
+        home: const _RootGate(),
       ),
-      home: const EntryScreen(),
     );
   }
 }
 
-class EntryScreen extends StatefulWidget {
-  const EntryScreen({super.key});
-
-  @override
-  State<EntryScreen> createState() => _EntryScreenState();
-}
-
-class _EntryScreenState extends State<EntryScreen> {
-  bool _signedIn = false;
+class _RootGate extends StatelessWidget {
+  const _RootGate();
 
   @override
   Widget build(BuildContext context) {
-    return _signedIn ? const DashboardPage() : SignInScreen(onSignedIn: () => setState(() => _signedIn = true));
+    if (!FirebaseBootstrapService.isInitialized) {
+      return _FirebaseSetupErrorScreen(
+        message:
+            FirebaseBootstrapService.initError ??
+            'Check your Android Firebase app configuration and try again.',
+      );
+    }
+
+    final auth = context.watch<AuthViewModel>();
+    if (auth.isInitializing) {
+      return const Scaffold(
+        body: Center(
+          child: CircularProgressIndicator(color: LuxuryTheme.obsidian),
+        ),
+      );
+    }
+    return auth.isSignedIn ? const MainShell() : const AuthScreen();
+  }
+}
+
+class _FirebaseSetupErrorScreen extends StatelessWidget {
+  const _FirebaseSetupErrorScreen({required this.message});
+
+  final String message;
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: LuxuryTheme.ivory,
+      body: Center(
+        child: Padding(
+          padding: const EdgeInsets.all(32),
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 480),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const Icon(
+                  Icons.cloud_off_outlined,
+                  size: 44,
+                  color: LuxuryTheme.crimson,
+                ),
+                const SizedBox(height: 18),
+                Text(
+                  'Firebase setup required',
+                  style: Theme.of(context).textTheme.titleLarge,
+                  textAlign: TextAlign.center,
+                ),
+                const SizedBox(height: 10),
+                Text(
+                  message,
+                  style: const TextStyle(color: LuxuryTheme.taupe, height: 1.5),
+                  textAlign: TextAlign.center,
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
   }
 }

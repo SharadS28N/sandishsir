@@ -1,37 +1,58 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
+import 'package:classwork/data/models/promo_code.dart';
+import 'package:classwork/data/repositories/cart_repository.dart';
+import 'package:classwork/data/repositories/catalog_repository.dart';
+import 'package:classwork/data/services/catalog_seed_data.dart';
+import 'package:classwork/viewmodels/cart_viewmodel.dart';
+import 'package:classwork/viewmodels/catalog_viewmodel.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:classwork/main.dart';
-
 void main() {
-  testWidgets('sign in opens the multi-screen demo shell', (WidgetTester tester) async {
-    await tester.pumpWidget(const MyApp());
+  group('Maison Aurèle MVVM ViewModels', () {
+    test('CatalogViewModel filters by category, flash deals, and search', () {
+      final vm = CatalogViewModel(FirestoreCatalogRepository());
+      expect(vm.allProducts.length, CatalogSeedData.products.length);
 
-    expect(find.text('Sign In'), findsOneWidget);
-    expect(find.text('Log In'), findsOneWidget);
+      vm.setCategory('Leather Goods');
+      expect(
+        vm.filteredProducts.every((p) => p.category == 'Leather Goods'),
+        isTrue,
+      );
 
-    await tester.tap(find.text('Log In'));
-    await tester.pump();
+      vm.setCategory('All');
+      vm.toggleFlashDealsOnly(true);
+      expect(vm.filteredProducts.every((p) => p.isFlashDeal), isTrue);
 
-    expect(find.text('Instagram'), findsNWidgets(2));
-    expect(find.text('s.bhandari__'), findsNothing);
+      vm.resetFilters();
+      vm.setSearchQuery('Tambour');
+      expect(vm.filteredProducts.length, 1);
+      expect(vm.filteredProducts.first.brand, 'HORLOGERIE GENÈVE');
 
-    await tester.tap(find.byTooltip('Open profile'));
-    await tester.pump();
-    expect(find.text('Sharad Bhandari'), findsOneWidget);
+      vm.dispose();
+    });
 
-    await tester.tap(find.text('Spotify'));
-    await tester.pump();
-    expect(find.text('Good evening'), findsOneWidget);
+    test('CartViewModel adds items, applies promo code, and computes totals', () async {
+      final cart = CartViewModel(FirestoreCartRepository());
+      cart.bindUser('local-unit-test');
 
-    await tester.tap(find.text('Card'));
-    await tester.pump();
-    expect(find.text('Simple and easy to use app.'), findsOneWidget);
+      final product = CatalogSeedData.products.first; // $4,250
+      await cart.addToBag(product, size: 'MM', color: 'Obsidian Noir');
+      await Future<void>.delayed(const Duration(milliseconds: 20));
+
+      expect(cart.totalCount, 1);
+      expect(cart.subtotal, 4250);
+      expect(cart.shippingFee, 0); // Free over $1,000
+
+      final applied = cart.applyPromoCode('TEST50');
+      expect(applied, isTrue);
+      expect(
+        cart.promoDiscount,
+        PromoCode.sandboxPromos
+            .firstWhere((p) => p.code == 'TEST50')
+            .maxDiscount,
+      );
+      expect(cart.grandTotal, 4250 - 1500);
+
+      cart.dispose();
+    });
   });
 }
