@@ -94,9 +94,20 @@ class FirebaseAuthRepository implements AuthRepository {
 
   @override
   Future<AppUserProfile> signInWithGoogle() async {
-    if (kIsWeb || defaultTargetPlatform != TargetPlatform.android) {
+    if (kIsWeb) {
+      final result = await _auth.signInWithPopup(GoogleAuthProvider());
+      final user = result.user;
+      if (user == null) {
+        throw StateError(
+          'Firebase did not return a user after Google sign-in.',
+        );
+      }
+      return _mapUser(user);
+    }
+
+    if (defaultTargetPlatform != TargetPlatform.android) {
       throw UnsupportedError(
-        'Google sign-in is currently configured for Android only.',
+        'Google sign-in is currently configured for Android and web.',
       );
     }
 

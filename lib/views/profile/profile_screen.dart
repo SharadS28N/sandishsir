@@ -1,9 +1,12 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../core/theme/luxury_theme.dart';
 import '../../viewmodels/auth_viewmodel.dart';
 import '../../viewmodels/order_viewmodel.dart';
+import '../widgets/firebase_connection_test_panel.dart';
+import '../widgets/cloudinary_test_panel.dart';
 import '../orders/orders_screen.dart';
 
 class ProfileScreen extends StatelessWidget {
@@ -102,6 +105,12 @@ class ProfileScreen extends StatelessWidget {
             },
           ),
         ),
+        if (kDebugMode) ...[
+          const SizedBox(height: 16),
+          const FirebaseConnectionTestPanel(),
+          const SizedBox(height: 12),
+          const CloudinaryTestPanel(),
+        ],
         const SizedBox(height: 20),
         OutlinedButton.icon(
           onPressed: auth.signOut,

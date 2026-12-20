@@ -8,12 +8,16 @@ import '../services/firebase_bootstrap_service.dart';
 abstract class OrderRepository {
   Stream<List<OrderModel>> watchOrders(String uid);
   Future<void> placeOrder(String uid, OrderModel order);
-  Future<void> updateOrderStatus(String uid, String orderId, OrderStatus status);
+  Future<void> updateOrderStatus(
+    String uid,
+    String orderId,
+    OrderStatus status,
+  );
 }
 
 class FirestoreOrderRepository implements OrderRepository {
   FirebaseFirestore? get _db => FirebaseBootstrapService.isInitialized
-      ? FirebaseFirestore.instance
+      ? FirebaseBootstrapService.firestore
       : null;
 
   final Map<String, List<OrderModel>> _memoryFallback = {};

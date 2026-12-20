@@ -12,7 +12,7 @@ abstract class AddressRepository {
 
 class FirestoreAddressRepository implements AddressRepository {
   FirebaseFirestore? get _db => FirebaseBootstrapService.isInitialized
-      ? FirebaseFirestore.instance
+      ? FirebaseBootstrapService.firestore
       : null;
 
   static const ShippingAddress defaultTestAddress = ShippingAddress(
@@ -43,7 +43,9 @@ class FirestoreAddressRepository implements AddressRepository {
       return Stream.multi((emitter) {
         emitter.add(List.unmodifiable(initial));
         final sub = _memoryController.stream.listen((_) {
-          emitter.add(List.unmodifiable(_memoryFallback[uid] ?? [defaultTestAddress]));
+          emitter.add(
+            List.unmodifiable(_memoryFallback[uid] ?? [defaultTestAddress]),
+          );
         });
         emitter.onCancel = sub.cancel;
       });

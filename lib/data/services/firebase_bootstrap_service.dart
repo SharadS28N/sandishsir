@@ -1,3 +1,4 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/foundation.dart';
 import 'package:google_sign_in/google_sign_in.dart';
@@ -15,15 +16,24 @@ class FirebaseBootstrapService {
   static bool get isInitialized => _initialized;
   static bool get isGoogleSignInInitialized => _googleSignInInitialized;
   static String? get initError => _initError;
+  static const String firestoreDatabaseId = String.fromEnvironment(
+    'FIRESTORE_DATABASE_ID',
+    defaultValue: 'ecommerce-test',
+  );
+
+  static FirebaseFirestore get firestore {
+    if (!_initialized) {
+      throw StateError('Firebase must be initialized before using Firestore.');
+    }
+    return FirebaseFirestore.instanceFor(
+      app: Firebase.app(),
+      databaseId: firestoreDatabaseId,
+    );
+  }
 
   static Future<void> ensureInitialized() async {
     if (_initialized) return;
     try {
-      if (kIsWeb || defaultTargetPlatform != TargetPlatform.android) {
-        throw UnsupportedError(
-          'Firebase is currently configured for Android only.',
-        );
-      }
       await Firebase.initializeApp(
         options: DefaultFirebaseOptions.currentPlatform,
       );

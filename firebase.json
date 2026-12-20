@@ -1,6 +1,40 @@
 {
   "firestore": {
+    "database": "ecommerce-test",
+    "edition": "enterprise",
+    "location": "asia-south1",
     "rules": "firestore.rules",
     "indexes": "firestore.indexes.json"
+  },
+  "hosting": {
+    "public": "build/web",
+    "ignore": ["firebase.json", "**/.*", "**/node_modules/**"],
+    "rewrites": [{ "source": "**", "destination": "/index.html" }]
+  },
+  "auth": {
+    "authorizedDomains": ["localhost"],
+    "providers": {
+      "emailPassword": true
+    }
+  },
+  "flutter": {
+    "platforms": {
+      "android": {
+        "default": {
+          "projectId": "e-commerce-8f6f9",
+          "appId": "1:957313664987:android:0867b3c46d9aa08f6bc9fe",
+          "fileOutput": "android/app/google-services.json"
+        }
+      },
+      "dart": {
+        "lib/firebase_options.dart": {
+          "projectId": "e-commerce-8f6f9",
+          "configurations": {
+            "android": "1:957313664987:android:0867b3c46d9aa08f6bc9fe",
+            "web": "1:957313664987:web:690edf0d576bd6906bc9fe"
+          }
+        }
+      }
+    }
   }
 }

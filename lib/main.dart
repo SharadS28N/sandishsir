@@ -13,6 +13,7 @@ import 'viewmodels/auth_viewmodel.dart';
 import 'viewmodels/cart_viewmodel.dart';
 import 'viewmodels/catalog_viewmodel.dart';
 import 'viewmodels/order_viewmodel.dart';
+import 'viewmodels/testing_console_viewmodel.dart';
 import 'viewmodels/wishlist_viewmodel.dart';
 import 'views/auth/auth_screen.dart';
 import 'views/shell/main_shell.dart';
@@ -39,6 +40,9 @@ class MaisonAureleApp extends StatelessWidget {
       providers: [
         ChangeNotifierProvider(create: (_) => AuthViewModel(authRepo)),
         ChangeNotifierProvider(create: (_) => CatalogViewModel(catalogRepo)),
+        ChangeNotifierProvider(
+          create: (_) => TestingConsoleViewModel(catalogRepo),
+        ),
         ChangeNotifierProvider(create: (_) => CartViewModel(cartRepo)),
         ChangeNotifierProvider(create: (_) => WishlistViewModel(wishlistRepo)),
         ChangeNotifierProvider(
@@ -64,7 +68,7 @@ class _RootGate extends StatelessWidget {
       return _FirebaseSetupErrorScreen(
         message:
             FirebaseBootstrapService.initError ??
-            'Check your Android Firebase app configuration and try again.',
+            'Check your Firebase app configuration and try again.',
       );
     }
 

@@ -1,31 +1,60 @@
 # Maison Aurèle
 
-## Getting Started
+Maison Aurèle is a Flutter fashion storefront with Firebase Authentication,
+Cloud Firestore, a sample catalog, cart, wishlist, checkout, and order history.
+It is currently configured as a test environment; checkout does not charge a
+payment method.
 
-Install Flutter and connect an Android device or emulator, then run:
+## Run locally
 
 ```powershell
 flutter pub get
-flutter run
+flutter run -d chrome --web-hostname=localhost --web-port=5000
 ```
 
-## Firebase Authentication
+For Android, connect an emulator/device and run `flutter run`. Firebase is
+configured for the Android app (`com.example.classwork`) and the web app in
+project `e-commerce-8f6f9`.
 
-Firebase is currently configured for the Android app (`com.example.classwork`)
-in project `e-commerce-8f6f9`. The app supports Firebase email/password
-registration and Google sign-in.
+## Firebase test data
 
-Before testing authentication in Firebase Console:
+The app uses the `ecommerce-test` Firestore Enterprise database in `asia-south1`.
+To target a different database at build/run time, pass
+`--dart-define=FIRESTORE_DATABASE_ID=<database-id>`. Firebase CLI commands use
+the project in `.firebaserc`; the rules and indexes are configured in
+`firebase.json`.
 
-1. Enable **Email/Password** and **Google** under Authentication → Sign-in
-   method, and choose a support email for the Google provider.
-2. In Project settings → Your apps → Android app, add the debug signing
-   certificate SHA-1 and SHA-256 fingerprints. From the repository's `android`
-   directory, run `.\gradlew.bat signingReport` to display them.
-3. Download the updated `google-services.json` and replace
-   `android/app/google-services.json`.
+Email/Password is enabled for local testing. Google sign-in is hidden by default
+until its provider is enabled and configured; enable it at build time with
+`--dart-define=ENABLE_GOOGLE_SIGN_IN=true`. The web app uses a Firebase popup.
+Android Google sign-in also requires the debug signing certificate SHA-1/SHA-256
+to be registered for the Android Firebase app.
 
-The current Google Services file has no OAuth client entries, so Google sign-in
-will not work until steps 1–3 are complete. Only Android has a generated
-Firebase app configuration; additional platforms need to be configured with
-FlutterFire before they can use authentication.
+## Cloudinary test uploads
+
+The debug build shows a Cloudinary image upload check in the Account tab. The
+provided cloud name and unsigned upload preset are defaults; override them with:
+
+```powershell
+flutter run -d chrome `
+  --dart-define=CLOUDINARY_CLOUD_NAME=e3ak64mw `
+  --dart-define=CLOUDINARY_UPLOAD_PRESET=ml_default
+```
+
+Unsigned presets are public. Restrict the preset in Cloudinary to images, set a
+reasonable file-size limit, and use a test folder. Never put a Cloudinary API
+secret in the Flutter app. Uploaded images return a secure URL that can be used
+for catalog imagery.
+
+## Firebase Hosting
+
+Build the web app with `flutter build web`, then deploy Hosting only after
+reviewing the target project and content:
+
+```powershell
+npx -y firebase-tools@latest deploy --only hosting --project=e-commerce-8f6f9
+```
+
+The catalog includes local sample data when Firestore has no products yet.
+Product catalog writes are intentionally blocked by the current Firestore
+rules; publish catalog data using a trusted admin workflow.

@@ -1,3 +1,4 @@
+
 name: classwork
 description: "A new Flutter project."
 # The following line prevents the package from being accidentally published to
@@ -41,6 +42,8 @@ dependencies:
   google_fonts: ^6.2.1
   intl: ^0.20.2
   google_sign_in: ^7.2.0
+  http: ^1.7.0
+  image_picker: ^1.2.4
 
 dev_dependencies:
   flutter_test:

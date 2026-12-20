@@ -7,6 +7,11 @@ import '../../viewmodels/auth_viewmodel.dart';
 class AuthScreen extends StatefulWidget {
   const AuthScreen({super.key});
 
+  static const bool googleSignInEnabled = bool.fromEnvironment(
+    'ENABLE_GOOGLE_SIGN_IN',
+    defaultValue: false,
+  );
+
   @override
   State<AuthScreen> createState() => _AuthScreenState();
 }
@@ -348,48 +353,50 @@ class _AuthScreenState extends State<AuthScreen> {
                                     ),
                             ),
                             const SizedBox(height: 20),
-                            Row(
-                              children: [
-                                const Expanded(
-                                  child: Divider(color: LuxuryTheme.border),
-                                ),
-                                Padding(
-                                  padding: const EdgeInsets.symmetric(
-                                    horizontal: 14,
+                            if (AuthScreen.googleSignInEnabled) ...[
+                              Row(
+                                children: [
+                                  const Expanded(
+                                    child: Divider(color: LuxuryTheme.border),
                                   ),
-                                  child: Text(
-                                    'OR CONTINUE WITH',
-                                    style: Theme.of(context)
-                                        .textTheme
-                                        .labelSmall
-                                        ?.copyWith(
-                                          color: LuxuryTheme.taupe,
-                                          letterSpacing: 1.1,
-                                        ),
+                                  Padding(
+                                    padding: const EdgeInsets.symmetric(
+                                      horizontal: 14,
+                                    ),
+                                    child: Text(
+                                      'OR CONTINUE WITH',
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .labelSmall
+                                          ?.copyWith(
+                                            color: LuxuryTheme.taupe,
+                                            letterSpacing: 1.1,
+                                          ),
+                                    ),
+                                  ),
+                                  const Expanded(
+                                    child: Divider(color: LuxuryTheme.border),
+                                  ),
+                                ],
+                              ),
+                              const SizedBox(height: 16),
+                              OutlinedButton.icon(
+                                onPressed: auth.isBusy
+                                    ? null
+                                    : () => auth.signInWithGoogle(),
+                                icon: const Icon(
+                                  Icons.g_mobiledata_rounded,
+                                  size: 28,
+                                ),
+                                label: const Text('Continue with Google'),
+                                style: OutlinedButton.styleFrom(
+                                  minimumSize: const Size.fromHeight(52),
+                                  side: const BorderSide(
+                                    color: LuxuryTheme.border,
                                   ),
                                 ),
-                                const Expanded(
-                                  child: Divider(color: LuxuryTheme.border),
-                                ),
-                              ],
-                            ),
-                            const SizedBox(height: 16),
-                            OutlinedButton.icon(
-                              onPressed: auth.isBusy
-                                  ? null
-                                  : () => auth.signInWithGoogle(),
-                              icon: const Icon(
-                                Icons.g_mobiledata_rounded,
-                                size: 28,
                               ),
-                              label: const Text('Continue with Google'),
-                              style: OutlinedButton.styleFrom(
-                                minimumSize: const Size.fromHeight(52),
-                                side: const BorderSide(
-                                  color: LuxuryTheme.border,
-                                ),
-                              ),
-                            ),
+                            ],
                             const SizedBox(height: 14),
                             Row(
                               mainAxisAlignment: MainAxisAlignment.center,

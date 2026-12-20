@@ -12,7 +12,7 @@ abstract class CatalogRepository {
 
 class FirestoreCatalogRepository implements CatalogRepository {
   FirebaseFirestore? get _db => FirebaseBootstrapService.isInitialized
-      ? FirebaseFirestore.instance
+      ? FirebaseBootstrapService.firestore
       : null;
 
   @override

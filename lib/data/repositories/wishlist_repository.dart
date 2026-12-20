@@ -11,7 +11,7 @@ abstract class WishlistRepository {
 
 class FirestoreWishlistRepository implements WishlistRepository {
   FirebaseFirestore? get _db => FirebaseBootstrapService.isInitialized
-      ? FirebaseFirestore.instance
+      ? FirebaseBootstrapService.firestore
       : null;
 
   final Map<String, Set<String>> _memoryFallback = {};
@@ -29,15 +29,17 @@ class FirestoreWishlistRepository implements WishlistRepository {
       return Stream.multi((emitter) {
         emitter.add(Set.unmodifiable(_memoryFallback[uid] ?? const <String>{}));
         final sub = _memoryController.stream.listen((_) {
-          emitter.add(Set.unmodifiable(_memoryFallback[uid] ?? const <String>{}));
+          emitter.add(
+            Set.unmodifiable(_memoryFallback[uid] ?? const <String>{}),
+          );
         });
         emitter.onCancel = sub.cancel;
       });
     }
 
-    return _col(uid).snapshots().map(
-          (snap) => snap.docs.map((d) => d.id).toSet(),
-        );
+    return _col(uid)
+        .snapshots()
+        .map((snap) => snap.docs.map((d) => d.id).toSet());
   }
 
   @override

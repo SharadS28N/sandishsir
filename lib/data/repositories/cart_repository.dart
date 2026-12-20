@@ -15,15 +15,14 @@ abstract class CartRepository {
 
 class FirestoreCartRepository implements CartRepository {
   FirebaseFirestore? get _db => FirebaseBootstrapService.isInitialized
-      ? FirebaseFirestore.instance
+      ? FirebaseBootstrapService.firestore
       : null;
 
   final Map<String, List<CartItem>> _memoryFallback = {};
   final StreamController<List<CartItem>> _memoryController =
       StreamController<List<CartItem>>.broadcast();
 
-  bool _isLocalUid(String uid) =>
-      uid.startsWith('local-') || _db == null;
+  bool _isLocalUid(String uid) => uid.startsWith('local-') || _db == null;
 
   CollectionReference<Map<String, dynamic>> _col(String uid) =>
       _db!.collection('users').doc(uid).collection('cart');
@@ -41,10 +40,10 @@ class FirestoreCartRepository implements CartRepository {
     }
 
     return _col(uid).snapshots().map(
-          (snap) => snap.docs
-              .map((d) => CartItem.fromMap(d.data(), docId: d.id))
-              .toList(),
-        );
+      (snap) => snap.docs
+          .map((d) => CartItem.fromMap(d.data(), docId: d.id))
+          .toList(),
+    );
   }
 
   @override
@@ -53,7 +52,9 @@ class FirestoreCartRepository implements CartRepository {
       final list = List<CartItem>.from(_memoryFallback[uid] ?? const []);
       final idx = list.indexWhere((e) => e.id == item.id);
       if (idx >= 0) {
-        list[idx] = list[idx].copyWith(quantity: list[idx].quantity + item.quantity);
+        list[idx] = list[idx].copyWith(
+          quantity: list[idx].quantity + item.quantity,
+        );
       } else {
         list.add(item);
       }
