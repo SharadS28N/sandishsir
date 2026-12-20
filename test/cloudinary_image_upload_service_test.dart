@@ -66,4 +66,28 @@ void main() {
       );
     },
   );
+
+  test('rejects images larger than 10 MB before sending', () async {
+    var sentRequest = false;
+    final service = CloudinaryImageUploadService(
+      cloudName: 'test-cloud',
+      uploadPreset: 'test-preset',
+      client: MockClient((_) async {
+        sentRequest = true;
+        return http.Response('', 500);
+      }),
+    );
+    addTearDown(service.dispose);
+
+    await expectLater(
+      service.uploadImage(
+        XFile.fromData(
+          Uint8List(CloudinaryImageUploadService.maxImageBytes + 1),
+          name: 'large.jpg',
+        ),
+      ),
+      throwsStateError,
+    );
+    expect(sentRequest, isFalse);
+  });
 }

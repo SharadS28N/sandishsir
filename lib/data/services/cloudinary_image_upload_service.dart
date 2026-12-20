@@ -21,6 +21,7 @@ class CloudinaryImageUploadService {
     'CLOUDINARY_UPLOAD_PRESET',
     defaultValue: 'ml_default',
   );
+  static const int maxImageBytes = 10 * 1024 * 1024;
 
   final String cloudName;
   final String uploadPreset;
@@ -35,6 +36,14 @@ class CloudinaryImageUploadService {
       );
     }
 
+    final imageBytes = await image.readAsBytes();
+    if (imageBytes.isEmpty) {
+      throw ArgumentError.value(image.name, 'image', 'Image file is empty.');
+    }
+    if (imageBytes.length > maxImageBytes) {
+      throw StateError('Test image must be 10 MB or smaller.');
+    }
+
     final request =
         http.MultipartRequest(
             'POST',
@@ -44,7 +53,7 @@ class CloudinaryImageUploadService {
           ..files.add(
             http.MultipartFile.fromBytes(
               'file',
-              await image.readAsBytes(),
+              imageBytes,
               filename: image.name,
             ),
           );

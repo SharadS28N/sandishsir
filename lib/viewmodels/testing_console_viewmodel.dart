@@ -26,7 +26,8 @@ class TestingConsoleViewModel extends ChangeNotifier {
     try {
       _firestoreReachable = await _catalogRepo.checkFirestoreReachable();
       _statusMessage = _firestoreReachable == true
-          ? 'Firestore (e-commerce-8f6f9) is live and reachable.'
+          ? 'Firestore (${FirebaseBootstrapService.firestoreDatabaseId}) '
+                'is live and reachable.'
           : 'Firestore not reachable yet — using local sandbox fallback.';
     } catch (e) {
       _firestoreReachable = false;

@@ -44,7 +44,7 @@ flutter run -d chrome `
 Unsigned presets are public. Restrict the preset in Cloudinary to images, set a
 reasonable file-size limit, and use a test folder. Never put a Cloudinary API
 secret in the Flutter app. Uploaded images return a secure URL that can be used
-for catalog imagery.
+for catalog imagery. The client also blocks test images larger than 10 MB.
 
 ## Firebase Hosting
 
