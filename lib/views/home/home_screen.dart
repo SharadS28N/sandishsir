@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import '../../core/theme/luxury_theme.dart';
+import '../../core/theme/nepali_theme.dart';
 import '../../data/services/catalog_seed_data.dart';
 import '../../viewmodels/catalog_viewmodel.dart';
 import '../catalog/product_detail_screen.dart';
@@ -22,7 +22,7 @@ class HomeScreen extends StatelessWidget {
       slivers: [
         SliverAppBar(
           floating: true,
-          title: const Text('MAISON AURÈLE'),
+          title: const Text('HIMALAYA SHOP'),
           actions: [
             IconButton(
               tooltip: 'Search Collections',
@@ -31,31 +31,31 @@ class HomeScreen extends StatelessWidget {
             ),
           ],
         ),
-        // Amazon-style quick delivery & promo strip
+        // Nepalese cultural quick delivery & promo strip
         SliverToBoxAdapter(
           child: Container(
             margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
             padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
             decoration: BoxDecoration(
-              color: LuxuryTheme.warmCream,
+              color: NepaliTheme.peaceWhite,
               borderRadius: BorderRadius.circular(10),
-              border: Border.all(color: LuxuryTheme.border),
+              border: Border(color: NepaliTheme.border),
             ),
             child: Row(
               children: [
                 const Icon(
-                  Icons.local_shipping_outlined,
+                  Icons.delivery_dome_outlined,
                   size: 18,
-                  color: LuxuryTheme.espresso,
+                  color: NepaliTheme.bhrikutiRed,
                 ),
                 const SizedBox(width: 10),
                 const Expanded(
                   child: Text(
-                    'Complimentary White-Glove Courier on orders \$1,000+  •  Code: TEST50',
+                    'Complimentary White-Glove Courier on orders Rs. 75,000+  •  Code: NEPAL50',
                     style: TextStyle(
                       fontSize: 12,
                       fontWeight: FontWeight.w500,
-                      color: LuxuryTheme.obsidian,
+                      color: NepaliTheme.textPrimary,
                     ),
                   ),
                 ),
@@ -63,21 +63,14 @@ class HomeScreen extends StatelessWidget {
             ),
           ),
         ),
-        // LV-style Editorial Hero Campaign
+        // Nepalese Cultural Hero Campaign
         SliverToBoxAdapter(
           child: Container(
             height: 250,
             margin: const EdgeInsets.fromLTRB(16, 10, 16, 16),
             decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(18),
-              gradient: const LinearGradient(
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-                colors: [LuxuryTheme.obsidian, LuxuryTheme.espresso],
-              ),
-              border: Border.all(
-                color: LuxuryTheme.champagneGold.withValues(alpha: 0.45),
-              ),
+              borderRadius: BorderRadius.circular(20),
+              color: NepaliTheme.deepSlate,
             ),
             clipBehavior: Clip.antiAlias,
             child: Stack(
@@ -85,60 +78,63 @@ class HomeScreen extends StatelessWidget {
               children: [
                 if (featured.isNotEmpty)
                   Opacity(
-                    opacity: 0.34,
-                    child: LuxuryNetworkImage(url: featured.first.imageUrl),
+                    opacity: 0.3,
+                    child: Image.network(
+                      featured.first.imageUrl,
+                      fit: BoxFit.cover,
+                    ),
                   ),
                 Padding(
-                  padding: const EdgeInsets.all(22),
+                  padding: const EdgeInsets.all(24),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     mainAxisAlignment: MainAxisAlignment.end,
                     children: [
                       Container(
                         padding: const EdgeInsets.symmetric(
-                          horizontal: 10,
-                          vertical: 4,
+                          horizontal: 12,
+                          vertical: 6,
                         ),
                         decoration: BoxDecoration(
-                          color: LuxuryTheme.champagneGold,
-                          borderRadius: BorderRadius.circular(4),
+                          color: NepaliTheme.nepaliGold,
+                          borderRadius: BorderRadius.circular(6),
                         ),
                         child: const Text(
-                          'AUTUMN / WINTER ATELIER',
+                          'HIMALAYAN COLLECTION',
                           style: TextStyle(
-                            color: LuxuryTheme.obsidian,
-                            fontSize: 10,
+                            color: NepaliTheme.deepSlate,
+                            fontSize: 11,
                             fontWeight: FontWeight.w800,
-                            letterSpacing: 1.4,
+                            letterSpacing: 1.2,
                           ),
                         ),
                       ),
-                      const SizedBox(height: 10),
+                      const SizedBox(height: 12),
                       Text(
-                        'The Heritage Trunk & Couture Edit',
+                        'Timeless Treasures from the Roof of the World',
                         style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-                              color: LuxuryTheme.ivory,
-                              fontSize: 24,
-                              height: 1.15,
-                            ),
+                          color: NepaliTheme.peaceWhite,
+                          fontSize: 26,
+                          height: 1.15,
+                        ),
                       ),
                       const SizedBox(height: 8),
                       const Text(
-                        'Curated leathercraft, Parisian tailoring, and Swiss horology.',
+                        'Handcrafted by Nepalese artisans: prayer flags, pashmina, and thangka art.',
                         style: TextStyle(
-                          color: LuxuryTheme.warmCream,
-                          fontSize: 13,
+                          color: NepaliTheme.peaceWhite,
+                          fontSize: 14,
                         ),
                       ),
-                      const SizedBox(height: 14),
+                      const SizedBox(height: 16),
                       ElevatedButton(
                         onPressed: onBrowseCollections,
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: LuxuryTheme.ivory,
-                          foregroundColor: LuxuryTheme.obsidian,
-                          minimumSize: const Size(160, 40),
+                          backgroundColor: NepaliTheme.nepaliGold,
+                          foregroundColor: NepaliTheme.deepSlate,
+                          minimumSize: const Size(160, 48),
                         ),
-                        child: const Text('DISCOVER COLLECTION'),
+                        child: const Text('EXPLORE COLLECTION'),
                       ),
                     ],
                   ),
@@ -147,7 +143,7 @@ class HomeScreen extends StatelessWidget {
             ),
           ),
         ),
-        // Myntra-style Category Quick Pills
+        // Nepali Category Quick Pills
         SliverToBoxAdapter(
           child: SizedBox(
             height: 44,
@@ -158,18 +154,27 @@ class HomeScreen extends StatelessWidget {
               separatorBuilder: (context, index) => const SizedBox(width: 8),
               itemBuilder: (context, index) {
                 final cat = CatalogSeedData.categories[index];
-                return ActionChip(
+                return FilterChip(
                   label: Text(cat),
                   onPressed: () {
                     catalog.setCategory(cat);
                     onBrowseCollections();
                   },
+                  selected: catalog.selectedCategory == cat,
+                  selectedColor: NepaliTheme.nepaliGold,
+                  checkmarkColor: NepaliTheme.bhrikutiRed,
+                  labelStyle: GoogleFonts.nunito(
+                    fontSize: 12,
+                    color: catalog.selectedCategory == cat
+                        ? NepaliTheme.deepSlate
+                        : NepaliTheme.monasteryGray,
+                  ),
                 );
               },
             ),
           ),
         ),
-        // Flipkart-style Flash Atelier Deals
+        // Flash Deals Section
         if (flashDeals.isNotEmpty) ...[
           SliverToBoxAdapter(
             child: Padding(
@@ -181,12 +186,12 @@ class HomeScreen extends StatelessWidget {
                     children: [
                       const Icon(
                         Icons.bolt_rounded,
-                        color: LuxuryTheme.crimson,
+                        color: NepaliTheme.bhrikutiRed,
                         size: 20,
                       ),
                       const SizedBox(width: 6),
                       Text(
-                        'Private Flash Deals',
+                        'Flash Deals',
                         style: Theme.of(context).textTheme.titleLarge,
                       ),
                     ],
@@ -220,7 +225,7 @@ class HomeScreen extends StatelessWidget {
             ),
           ),
         ],
-        // Featured Maison Grid
+        // Featured Products Section
         SliverToBoxAdapter(
           child: Padding(
             padding: const EdgeInsets.fromLTRB(16, 22, 16, 12),
@@ -228,7 +233,7 @@ class HomeScreen extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Text(
-                  'Curated Maison Pieces',
+                  'Featured Treasures',
                   style: Theme.of(context).textTheme.titleLarge,
                 ),
                 TextButton(

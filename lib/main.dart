@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import 'core/theme/luxury_theme.dart';
+import 'core/theme/nepali_theme.dart';
 import 'data/repositories/address_repository.dart';
 import 'data/repositories/auth_repository.dart';
 import 'data/repositories/cart_repository.dart';
@@ -52,7 +52,7 @@ class MaisonAureleApp extends StatelessWidget {
       child: MaterialApp(
         debugShowCheckedModeBanner: false,
         title: 'Maison Aurèle',
-        theme: LuxuryTheme.lightTheme,
+        theme: NepaliTheme.lightTheme,
         home: const _RootGate(),
       ),
     );

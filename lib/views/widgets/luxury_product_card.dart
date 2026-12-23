@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import '../../core/theme/luxury_theme.dart';
+import '../../core/theme/nepali_theme.dart';
 import '../../core/utils/currency_formatter.dart';
 import '../../data/models/product.dart';
 import '../../viewmodels/wishlist_viewmodel.dart';
@@ -28,14 +28,14 @@ class LuxuryNetworkImage extends StatelessWidget {
       loadingBuilder: (context, child, progress) {
         if (progress == null) return child;
         return Container(
-          color: LuxuryTheme.warmCream,
+          color: NepaliTheme.peaceWhite,
           child: const Center(
             child: SizedBox(
               width: 20,
               height: 20,
               child: CircularProgressIndicator(
                 strokeWidth: 1.6,
-                color: LuxuryTheme.champagneGold,
+                color: NepaliTheme.nepaliGold,
               ),
             ),
           ),
@@ -51,14 +51,14 @@ class LuxuryNetworkImage extends StatelessWidget {
         gradient: LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: [LuxuryTheme.espresso, LuxuryTheme.obsidian],
+          colors: [NepaliTheme.deepSlate, NepaliTheme.bhrikutiRed],
         ),
       ),
       child: Center(
         child: Text(
           monogram,
           style: const TextStyle(
-            color: LuxuryTheme.champagneGold,
+            color: NepaliTheme.nepaliGold,
             fontSize: 24,
             fontWeight: FontWeight.w700,
             letterSpacing: 4,
@@ -90,9 +90,9 @@ class LuxuryProductCard extends StatelessWidget {
       },
       child: Container(
         decoration: BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.circular(14),
-          border: Border.all(color: LuxuryTheme.border),
+          color: NepaliTheme.peaceWhite,
+          borderRadius: BorderRadius.circular(16),
+          border: Border(color: NepaliTheme.border, width: 1),
         ),
         clipBehavior: Clip.antiAlias,
         child: Column(
@@ -114,14 +114,14 @@ class LuxuryProductCard extends StatelessWidget {
                         ),
                         decoration: BoxDecoration(
                           color: product.isFlashDeal
-                              ? LuxuryTheme.crimson
-                              : LuxuryTheme.obsidian.withValues(alpha: 0.88),
+                              ? NepaliTheme.bhrikutiRed
+                              : NepaliTheme.nepaliGold.withValues(alpha: 0.88),
                           borderRadius: BorderRadius.circular(6),
                         ),
                         child: Text(
                           product.badge!,
                           style: const TextStyle(
-                            color: LuxuryTheme.ivory,
+                            color: NepaliTheme.peaceWhite,
                             fontSize: 9.5,
                             fontWeight: FontWeight.w700,
                             letterSpacing: 0.8,
@@ -133,7 +133,7 @@ class LuxuryProductCard extends StatelessWidget {
                     top: 6,
                     right: 6,
                     child: Material(
-                      color: Colors.white.withValues(alpha: 0.92),
+                      color: NepaliTheme.peaceWhite.withValues(alpha: 0.92),
                       shape: const CircleBorder(),
                       child: InkWell(
                         customBorder: const CircleBorder(),
@@ -146,8 +146,8 @@ class LuxuryProductCard extends StatelessWidget {
                                 : Icons.favorite_border_rounded,
                             size: 18,
                             color: saved
-                                ? LuxuryTheme.crimson
-                                : LuxuryTheme.obsidian,
+                                ? NepaliTheme.bhrikutiRed
+                                : NepaliTheme.obsidian,
                           ),
                         ),
                       ),
@@ -169,7 +169,7 @@ class LuxuryProductCard extends StatelessWidget {
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: const TextStyle(
-                            color: LuxuryTheme.deepGold,
+                            color: NepaliTheme.bhrikutiRed,
                             fontSize: 10,
                             fontWeight: FontWeight.w700,
                             letterSpacing: 1.1,
@@ -179,7 +179,7 @@ class LuxuryProductCard extends StatelessWidget {
                       const Icon(
                         Icons.star_rounded,
                         size: 13,
-                        color: LuxuryTheme.champagneGold,
+                        color: NepaliTheme.nepaliGold,
                       ),
                       const SizedBox(width: 2),
                       Text(
@@ -200,7 +200,7 @@ class LuxuryProductCard extends StatelessWidget {
                       fontSize: 13,
                       fontWeight: FontWeight.w600,
                       height: 1.25,
-                      color: LuxuryTheme.obsidian,
+                      color: NepaliTheme.bhrikutiRed,
                     ),
                   ),
                   const SizedBox(height: 6),
@@ -209,20 +209,20 @@ class LuxuryProductCard extends StatelessWidget {
                     textBaseline: TextBaseline.alphabetic,
                     children: [
                       Text(
-                        CurrencyFormatter.format(product.price),
+                        CurrencyFormatter.formatNpr(product.price),
                         style: const TextStyle(
                           fontSize: 14.5,
                           fontWeight: FontWeight.w700,
-                          color: LuxuryTheme.obsidian,
+                          color: NepaliTheme.bhrikutiRed,
                         ),
                       ),
                       if (discount > 0) ...[
                         const SizedBox(width: 6),
                         Text(
-                          CurrencyFormatter.format(product.mrp),
+                          CurrencyFormatter.formatNpr(product.mrp),
                           style: const TextStyle(
                             fontSize: 11,
-                            color: LuxuryTheme.taupe,
+                            color: NepaliTheme.monasteryGray,
                             decoration: TextDecoration.lineThrough,
                           ),
                         ),
@@ -232,7 +232,7 @@ class LuxuryProductCard extends StatelessWidget {
                           style: const TextStyle(
                             fontSize: 10.5,
                             fontWeight: FontWeight.w700,
-                            color: LuxuryTheme.emerald,
+                            color: NepaliTheme.nepaliGold,
                           ),
                         ),
                       ],
