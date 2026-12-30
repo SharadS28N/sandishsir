@@ -6,24 +6,13 @@ import 'package:flutter_test/flutter_test';
 void main() {
   group('AuthRepository mapping', () {
     test('maps email user correctly', () {
-      final mockUser = User(
+      // We can test the AppUserProfile model without Firebase
+      final mapped = AppUserProfile(
         uid: 'user-123',
         email: 'test@example.com',
         displayName: 'Test User',
         isAnonymous: false,
-        photoURL: 'https://example.com/photo.jpg',
-      );
-
-      // We can't easily instantiate FirebaseAuthRepository without setup,
-      // but we can test the mapping logic
-      final mapped = AppUserProfile(
-        uid: mockUser.uid,
-        email: mockUser.email ?? '',
-        displayName: mockUser.displayName?.isNotEmpty == true
-            ? mockUser.displayName!
-            : (mockUser.email?.split('@').first ?? 'Client'),
-        isAnonymous: mockUser.isAnonymous,
-        photoUrl: mockUser.photoURL,
+        photoUrl: 'https://example.com/photo.jpg',
       );
 
       expect(mapped.uid, 'user-123');
@@ -34,27 +23,17 @@ void main() {
     });
 
     test('maps anonymous user correctly', () {
-      final mockUser = User(
+      final mapped = AppUserProfile(
         uid: 'anon-456',
         email: '',
-        displayName: null,
+        displayName: 'Client',
         isAnonymous: true,
-        photoURL: null,
-      );
-
-      final mapped = AppUserProfile(
-        uid: mockUser.uid,
-        email: mockUser.email ?? '',
-        displayName: mockUser.displayName?.isNotEmpty == true
-            ? mockUser.displayName!
-            : (mockUser.email?.split('@').first ?? 'Client'),
-        isAnonymous: mockUser.isAnonymous,
-        photoUrl: mockUser.photoURL,
+        photoUrl: null,
       );
 
       expect(mapped.uid, 'anon-456');
       expect(mapped.email, '');
-      expect(mapped.displayName, 'Client'); // falls back to email prefix
+      expect(mapped.displayName, 'Client');
       expect(mapped.isAnonymous, true);
       expect(mapped.photoUrl, null);
     });

@@ -11,20 +11,19 @@ class NepaliTheme {
   static const Color deepSlate = Color(0xFF2D3A4B);
   static const Color peaceWhite = Color(0xFFFAFAFA);
   static const Color monasteryGray = Color(0xFF6B7A88);
-  static const Color HimalayaBlue = Color(0xFF4A6DA7);
+  static const Color himalayaBlue = Color(0xFF4A6DA7);
   static const Color border = Color(0xFFDEC8B5);
   static const Color textPrimary = Color(0xFF2D3A4B);
   static const Color textSecondary = Color(0xFF6B7A88);
 
   static ThemeData get lightTheme {
     final base = ThemeData.light(useMaterial3: true);
-    final displayText = GoogleFonts.playfairDisplayTextTheme(base.textTheme);
     final bodyText = GoogleFonts.nunitoTextTheme(base.textTheme);
 
     return base.copyWith(
       scaffoldBackgroundColor: peaceWhite,
       colorScheme: const ColorScheme.light(
-        primary: HimalayaBlue,
+        primary: himalayaBlue,
         onPrimary: peaceWhite,
         secondary: nepaliGold,
         onSecondary: deepSlate,
@@ -33,18 +32,21 @@ class NepaliTheme {
         error: bhrikutiRed,
       ),
       textTheme: bodyText.copyWith(
-        displayLarge: displayText.displayLarge?.copyWith(
-          color: textPrimary,
+        displayLarge: GoogleFonts.nunito(
+          fontSize: 32,
           fontWeight: FontWeight.w600,
           letterSpacing: -0.5,
-        ),
-        headlineMedium: displayText.headlineMedium?.copyWith(
           color: textPrimary,
-          fontWeight: FontWeight.w600,
         ),
-        titleLarge: displayText.titleLarge?.copyWith(
-          color: textPrimary,
+        headlineMedium: GoogleFonts.nunito(
+          fontSize: 24,
           fontWeight: FontWeight.w600,
+          color: textPrimary,
+        ),
+        titleLarge: GoogleFonts.nunito(
+          fontSize: 18,
+          fontWeight: FontWeight.w600,
+          color: textPrimary,
         ),
       ),
       appBarTheme: AppBarTheme(
@@ -53,7 +55,7 @@ class NepaliTheme {
         surfaceTintColor: Colors.transparent,
         elevation: 0,
         centerTitle: true,
-        titleTextStyle: GoogleFonts.nepomukDevanagari(
+        titleTextStyle: GoogleFonts.nunito(
           color: bhrikutiRed,
           fontSize: 20,
           fontWeight: FontWeight.w600,
@@ -108,7 +110,7 @@ class NepaliTheme {
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
-          borderSide: const BorderSide(color: HimalayaBlue, width: 1.4),
+          borderSide: const BorderSide(color: himalayaBlue, width: 1.4),
         ),
         hintStyle: GoogleFonts.nunito(
           color: monasteryGray,
@@ -117,8 +119,8 @@ class NepaliTheme {
       ),
       chipTheme: ChipThemeData(
         backgroundColor: peaceWhite,
-        selectedColor: HimalayaBlue,
-        labelStyle: GoogleFonts.nunito(fontSize: 12, color: HimalayaBlue),
+        selectedColor: himalayaBlue,
+        labelStyle: GoogleFonts.nunito(fontSize: 12, color: himalayaBlue),
         secondaryLabelStyle: GoogleFonts.nunito(fontSize: 12, color: peaceWhite),
         side: const BorderSide(color: border),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),

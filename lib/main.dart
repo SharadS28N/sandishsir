@@ -20,7 +20,9 @@ import 'views/shell/main_shell.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+
   await FirebaseBootstrapService.ensureInitialized();
+
   runApp(const MaisonAureleApp());
 }
 
@@ -29,6 +31,7 @@ class MaisonAureleApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Initialize repositories
     final authRepo = FirebaseAuthRepository();
     final catalogRepo = FirestoreCatalogRepository();
     final cartRepo = FirestoreCartRepository();
@@ -38,20 +41,28 @@ class MaisonAureleApp extends StatelessWidget {
 
     return MultiProvider(
       providers: [
-        ChangeNotifierProvider(create: (_) => AuthViewModel(authRepo)),
-        ChangeNotifierProvider(create: (_) => CatalogViewModel(catalogRepo)),
+        ChangeNotifierProvider(
+          create: (_) => AuthViewModel(authRepo),
+        ),
+        ChangeNotifierProvider(
+          create: (_) => CatalogViewModel(catalogRepo),
+        ),
         ChangeNotifierProvider(
           create: (_) => TestingConsoleViewModel(catalogRepo),
         ),
-        ChangeNotifierProvider(create: (_) => CartViewModel(cartRepo)),
-        ChangeNotifierProvider(create: (_) => WishlistViewModel(wishlistRepo)),
+        ChangeNotifierProvider(
+          create: (_) => CartViewModel(cartRepo),
+        ),
+        ChangeNotifierProvider(
+          create: (_) => WishlistViewModel(wishlistRepo),
+        ),
         ChangeNotifierProvider(
           create: (_) => OrderViewModel(orderRepo, addressRepo),
         ),
       ],
       child: MaterialApp(
         debugShowCheckedModeBanner: false,
-        title: 'Maison Aurèle',
+        title: 'Himalaya Shop',
         theme: NepaliTheme.lightTheme,
         home: const _RootGate(),
       ),
@@ -66,45 +77,54 @@ class _RootGate extends StatelessWidget {
   Widget build(BuildContext context) {
     if (!FirebaseBootstrapService.isInitialized) {
       return _FirebaseSetupErrorScreen(
-        message:
-            FirebaseBootstrapService.initError ??
+        message: FirebaseBootstrapService.initError ??
             'Check your Firebase app configuration and try again.',
       );
     }
 
     final auth = context.watch<AuthViewModel>();
+
     if (auth.isInitializing) {
-      return const Scaffold(
+      return Scaffold(
         body: Center(
-          child: CircularProgressIndicator(color: LuxuryTheme.obsidian),
+          child: CircularProgressIndicator(
+            color: NepaliTheme.bhrikutiRed,
+          ),
         ),
       );
     }
-    return auth.isSignedIn ? const MainShell() : const AuthScreen();
+
+    return auth.isSignedIn
+        ? const MainShell()
+        : const AuthScreen();
   }
 }
 
 class _FirebaseSetupErrorScreen extends StatelessWidget {
-  const _FirebaseSetupErrorScreen({required this.message});
+  const _FirebaseSetupErrorScreen({
+    required this.message,
+  });
 
   final String message;
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: LuxuryTheme.ivory,
+      backgroundColor: NepaliTheme.peaceWhite,
       body: Center(
         child: Padding(
           padding: const EdgeInsets.all(32),
           child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 480),
+            constraints: const BoxConstraints(
+              maxWidth: 480,
+            ),
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
                 const Icon(
                   Icons.cloud_off_outlined,
                   size: 44,
-                  color: LuxuryTheme.crimson,
+                  color: NepaliTheme.bhrikutiRed,
                 ),
                 const SizedBox(height: 18),
                 Text(
@@ -115,7 +135,10 @@ class _FirebaseSetupErrorScreen extends StatelessWidget {
                 const SizedBox(height: 10),
                 Text(
                   message,
-                  style: const TextStyle(color: LuxuryTheme.taupe, height: 1.5),
+                  style: const TextStyle(
+                    color: NepaliTheme.monasteryGray,
+                    height: 1.5,
+                  ),
                   textAlign: TextAlign.center,
                 ),
               ],

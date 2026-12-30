@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../core/theme/nepali_theme.dart';
+import 'package:google_fonts/google_fonts.dart';
 import '../../data/services/catalog_seed_data.dart';
 import '../../viewmodels/catalog_viewmodel.dart';
 import '../catalog/product_detail_screen.dart';
@@ -39,12 +40,12 @@ class HomeScreen extends StatelessWidget {
             decoration: BoxDecoration(
               color: NepaliTheme.peaceWhite,
               borderRadius: BorderRadius.circular(10),
-              border: Border(color: NepaliTheme.border),
+              border: Border.all(color: NepaliTheme.border),
             ),
             child: Row(
               children: [
                 const Icon(
-                  Icons.delivery_dome_outlined,
+                  Icons.local_shipping_outlined,
                   size: 18,
                   color: NepaliTheme.bhrikutiRed,
                 ),
@@ -156,7 +157,7 @@ class HomeScreen extends StatelessWidget {
                 final cat = CatalogSeedData.categories[index];
                 return FilterChip(
                   label: Text(cat),
-                  onPressed: () {
+                  onSelected: (selected) {
                     catalog.setCategory(cat);
                     onBrowseCollections();
                   },

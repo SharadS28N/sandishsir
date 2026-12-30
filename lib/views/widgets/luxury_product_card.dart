@@ -92,7 +92,7 @@ class LuxuryProductCard extends StatelessWidget {
         decoration: BoxDecoration(
           color: NepaliTheme.peaceWhite,
           borderRadius: BorderRadius.circular(16),
-          border: Border(color: NepaliTheme.border, width: 1),
+          border: Border.all(color: NepaliTheme.border),
         ),
         clipBehavior: Clip.antiAlias,
         child: Column(
@@ -147,7 +147,7 @@ class LuxuryProductCard extends StatelessWidget {
                             size: 18,
                             color: saved
                                 ? NepaliTheme.bhrikutiRed
-                                : NepaliTheme.obsidian,
+                                : NepaliTheme.textSecondary,
                           ),
                         ),
                       ),
@@ -222,7 +222,7 @@ class LuxuryProductCard extends StatelessWidget {
                           CurrencyFormatter.formatNpr(product.mrp),
                           style: const TextStyle(
                             fontSize: 11,
-                            color: NepaliTheme.monasteryGray,
+                            color: NepaliTheme.textSecondary,
                             decoration: TextDecoration.lineThrough,
                           ),
                         ),

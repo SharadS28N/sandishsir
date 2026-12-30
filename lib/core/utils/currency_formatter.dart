@@ -3,15 +3,10 @@ import 'package:intl/intl.dart';
 class CurrencyFormatter {
   CurrencyFormatter._();
 
-  /// Formats amount in Nepalese Rupees (NPR)
-  static final NumberFormat _npr = NumberFormat.currency(
-    locale: 'ne_NP',
-    symbol: 'Rs.',
-    decimalDigits: 0,
-  );
-
-  /// Formats amount in Nepalese Rupees (NPR)
-  static String formatNpr(double amount) => _npr.format(amount);
+  /// Formats amount in Nepalese Rupees (NPR) using Latin numerals
+  static final NumberFormat _npr = NumberFormat('#,##0', 'en_NP');
+  
+  static String formatNpr(double amount) => 'Rs.${_npr.format(amount)}';
 
   /// Formats amount in US Dollars (USD) - maintained for backwards compatibility
   static final NumberFormat _usd = NumberFormat.currency(
@@ -23,12 +18,12 @@ class CurrencyFormatter {
   /// Formats amount in US Dollars (USD)
   static String formatUsd(double amount) => _usd.format(amount);
 
-  /// Returns the appropriate formatter based on currency type
+  /// Formats amount in the specified currency
   static String format(double amount, {String currency = 'NPR'}) {
     if (currency == 'USD' || currency == 'US') {
       return _usd.format(amount);
     }
-    return _npr.format(amount);
+    return formatNpr(amount);
   }
 
   static int discountPercent(double price, double mrp) {
