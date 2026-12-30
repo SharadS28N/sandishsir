@@ -3,26 +3,25 @@ import 'package:intl/intl.dart';
 class CurrencyFormatter {
   CurrencyFormatter._();
 
-  /// Formats amount in Nepalese Rupees (NPR) using Latin numerals
-  static final NumberFormat _npr = NumberFormat('#,##0', 'en_NP');
-  
-  static String formatNpr(double amount) => 'Rs.${_npr.format(amount)}';
+  /// Formats amount in Nepalese Rupees (NPR) using Latin numerals (e.g. Rs. 3,250)
+  static final NumberFormat _npr = NumberFormat('#,##0', 'en_US');
+  static final NumberFormat _nprDecimals = NumberFormat('#,##0.00', 'en_US');
 
-  /// Formats amount in US Dollars (USD) - maintained for backwards compatibility
-  static final NumberFormat _usd = NumberFormat.currency(
-    locale: 'en_US',
-    symbol: '\$',
-    decimalDigits: 0,
-  );
+  static String formatNpr(double amount) => 'Rs. ${_npr.format(amount)}';
 
-  /// Formats amount in US Dollars (USD)
-  static String formatUsd(double amount) => _usd.format(amount);
+  /// Formats amount in Nepalese Rupees with two decimals (e.g. Rs. 3,250.00)
+  static String formatNprWithDecimals(double amount) =>
+      'Rs. ${_nprDecimals.format(amount)}';
 
-  /// Formats amount in the specified currency
+  /// Splits NPR amount into whole part and fractional part for luxury display.
+  static ({String whole, String fraction}) splitNpr(double amount) {
+    final formatted = _nprDecimals.format(amount);
+    final parts = formatted.split('.');
+    return (whole: 'Rs. ${parts[0]}', fraction: '.${parts[1]}');
+  }
+
+  /// Formats amount in the specified currency (defaults to NPR).
   static String format(double amount, {String currency = 'NPR'}) {
-    if (currency == 'USD' || currency == 'US') {
-      return _usd.format(amount);
-    }
     return formatNpr(amount);
   }
 

@@ -1,41 +1,38 @@
-import 'package:classwork/data/repositories/auth_repository.dart';
 import 'package:classwork/data/models/user_profile.dart';
-import 'package:flutter/foundation.dart';
-import 'package:flutter_test/flutter_test';
+import 'package:flutter_test/flutter_test.dart';
 
 void main() {
-  group('AuthRepository mapping', () {
-    test('maps email user correctly', () {
-      // We can test the AppUserProfile model without Firebase
-      final mapped = AppUserProfile(
+  group('AppUserProfile model mapping', () {
+    test('maps signed-in user correctly', () {
+      const mapped = AppUserProfile(
         uid: 'user-123',
-        email: 'test@example.com',
-        displayName: 'Test User',
+        email: 'aarav@himalaya.np',
+        displayName: 'Aarav Sharma',
         isAnonymous: false,
         photoUrl: 'https://example.com/photo.jpg',
       );
 
       expect(mapped.uid, 'user-123');
-      expect(mapped.email, 'test@example.com');
-      expect(mapped.displayName, 'Test User');
+      expect(mapped.email, 'aarav@himalaya.np');
+      expect(mapped.displayName, 'Aarav Sharma');
       expect(mapped.isAnonymous, false);
       expect(mapped.photoUrl, 'https://example.com/photo.jpg');
     });
 
-    test('maps anonymous user correctly', () {
-      final mapped = AppUserProfile(
+    test('maps anonymous guest user correctly', () {
+      const mapped = AppUserProfile(
         uid: 'anon-456',
         email: '',
-        displayName: 'Client',
+        displayName: 'Guest',
         isAnonymous: true,
         photoUrl: null,
       );
 
       expect(mapped.uid, 'anon-456');
       expect(mapped.email, '');
-      expect(mapped.displayName, 'Client');
+      expect(mapped.displayName, 'Guest');
       expect(mapped.isAnonymous, true);
-      expect(mapped.photoUrl, null);
+      expect(mapped.photoUrl, isNull);
     });
   });
 }

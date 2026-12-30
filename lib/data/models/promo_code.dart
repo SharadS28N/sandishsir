@@ -21,25 +21,25 @@ class PromoCode {
 
   static const List<PromoCode> sandboxPromos = [
     PromoCode(
-      code: 'MAISON20',
+      code: 'HIMALAYA20',
       discountPercent: 20,
-      maxDiscount: 600,
-      minSpend: 500,
-      description: '20% off Atelier orders above \$500 (max \$600)',
+      maxDiscount: 2000,
+      minSpend: 2500,
+      description: '20% off orders above Rs. 2,500 (max Rs. 2,000)',
     ),
     PromoCode(
-      code: 'TEST50',
+      code: 'NEPAL50',
       discountPercent: 50,
-      maxDiscount: 1500,
-      minSpend: 100,
-      description: 'QA Testing 50% off sandbox orders (max \$1,500)',
+      maxDiscount: 3000,
+      minSpend: 1000,
+      description: 'QA Testing 50% off sandbox orders (max Rs. 3,000)',
     ),
     PromoCode(
-      code: 'VIP15',
+      code: 'DASHAIN15',
       discountPercent: 15,
-      maxDiscount: 400,
-      minSpend: 250,
-      description: '15% off Private Client preview',
+      maxDiscount: 1500,
+      minSpend: 1500,
+      description: '15% off Festive Nepal collection',
     ),
   ];
 }

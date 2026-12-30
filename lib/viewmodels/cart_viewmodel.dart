@@ -32,7 +32,7 @@ class CartViewModel extends ChangeNotifier {
   double get promoDiscount =>
       _appliedPromo == null ? 0.0 : _appliedPromo!.computeDiscount(subtotal);
 
-  double get shippingFee => subtotal == 0 || subtotal >= 1000 ? 0.0 : 35.0;
+  double get shippingFee => subtotal == 0 || subtotal >= 5000 ? 0.0 : 150.0;
 
   double get grandTotal =>
       (subtotal - promoDiscount + shippingFee).clamp(0.0, double.infinity);
@@ -61,8 +61,10 @@ class CartViewModel extends ChangeNotifier {
   }) async {
     final uid = _uid;
     if (uid == null) return;
-    final id = '${product.id}_${size}_$color'
-        .replaceAll(RegExp(r'[^a-zA-Z0-9_]'), '_');
+    final id = '${product.id}_${size}_$color'.replaceAll(
+      RegExp(r'[^a-zA-Z0-9_]'),
+      '_',
+    );
     await _repo.addOrIncrement(
       uid,
       CartItem(
@@ -109,14 +111,14 @@ class CartViewModel extends ChangeNotifier {
     }
     final match = PromoCode.sandboxPromos.where((p) => p.code == code);
     if (match.isEmpty) {
-      _promoError = 'Invalid code. Try MAISON20, TEST50, or VIP15.';
+      _promoError = 'Invalid code. Try HIMALAYA20, NEPAL50, or DASHAIN15.';
       notifyListeners();
       return false;
     }
     final promo = match.first;
     if (subtotal < promo.minSpend) {
       _promoError =
-          'Minimum spend of \$${promo.minSpend.toInt()} required for ${promo.code}.';
+          'Minimum spend of Rs. ${promo.minSpend.toInt()} required for ${promo.code}.';
       notifyListeners();
       return false;
     }

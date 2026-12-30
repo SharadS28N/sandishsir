@@ -17,7 +17,7 @@ class CollectionsScreen extends StatelessWidget {
     return Column(
       children: [
         AppBar(
-          title: const Text('COLLECTIONS'),
+          title: const Text('EXPLORE'),
           actions: [
             IconButton(
               tooltip: 'Sort',
@@ -152,7 +152,7 @@ class CollectionsScreen extends StatelessWidget {
   void _showSortSheet(BuildContext context, CatalogViewModel catalog) {
     showModalBottomSheet<void>(
       context: context,
-      backgroundColor: LuxuryTheme.ivory,
+      backgroundColor: LuxuryTheme.charcoal,
       builder: (_) {
         return SafeArea(
           child: Column(
@@ -169,7 +169,7 @@ class CollectionsScreen extends StatelessWidget {
                 (sort) => ListTile(
                   title: Text(sort.label),
                   trailing: catalog.sort == sort
-                      ? const Icon(Icons.check_rounded, color: LuxuryTheme.obsidian)
+                      ? const Icon(Icons.check_rounded, color: LuxuryTheme.champagneGold)
                       : null,
                   onTap: () {
                     catalog.setSort(sort);

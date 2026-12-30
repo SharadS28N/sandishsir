@@ -17,13 +17,13 @@ class CheckoutScreen extends StatefulWidget {
 }
 
 class _CheckoutScreenState extends State<CheckoutScreen> {
-  String _selectedPayment = 'Test Card •••• 4242 (Sandbox)';
+  String _selectedPayment = 'eSewa Digital Wallet (Test Sandbox)';
   int _selectedAddressIndex = 0;
 
   static const _paymentMethods = [
-    'Test Card •••• 4242 (Sandbox)',
-    'UPI Test Sandbox (success@upi)',
-    'Cash on Delivery (QA Simulation)',
+    'eSewa Digital Wallet (Test Sandbox)',
+    'Khalti Digital Wallet (Test Sandbox)',
+    'Cash on Delivery (Kathmandu Valley)',
   ];
 
   @override
@@ -35,20 +35,23 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
         addresses[_selectedAddressIndex.clamp(0, addresses.length - 1)];
 
     return Scaffold(
-      appBar: AppBar(title: const Text('TEST CHECKOUT')),
+      backgroundColor: LuxuryTheme.obsidian,
+      appBar: AppBar(title: const Text('CHECKOUT')),
       body: Column(
         children: [
-          const TestingPhaseBanner(),
+          const TestingPhaseBanner(compact: true),
           Expanded(
             child: ListView(
-              padding: const EdgeInsets.all(16),
+              padding: const EdgeInsets.all(20),
               children: [
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Text(
                       'Delivery Address',
-                      style: Theme.of(context).textTheme.titleLarge,
+                      style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                        color: LuxuryTheme.champagneGold,
+                      ),
                     ),
                     TextButton.icon(
                       onPressed: () => _addAddressDialog(context, orderVm),
@@ -62,7 +65,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                   final addr = addresses[i];
                   final selected = _selectedAddressIndex == i;
                   return Padding(
-                    padding: const EdgeInsets.only(bottom: 8),
+                    padding: const EdgeInsets.only(bottom: 10),
                     child: ListTile(
                       onTap: () => setState(() => _selectedAddressIndex = i),
                       leading: Icon(
@@ -70,67 +73,76 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                             ? Icons.radio_button_checked
                             : Icons.radio_button_off,
                         color: selected
-                            ? LuxuryTheme.obsidian
+                            ? LuxuryTheme.champagneGold
                             : LuxuryTheme.taupe,
                       ),
                       title: Text(
                         '${addr.label} • ${addr.fullName}',
-                        style: const TextStyle(fontWeight: FontWeight.w600),
+                        style: const TextStyle(
+                          fontWeight: FontWeight.w500,
+                          color: LuxuryTheme.ivory,
+                        ),
                       ),
-                      subtitle: Text('${addr.formatted}\n${addr.phone}'),
-                      tileColor: Colors.white,
+                      subtitle: Text(
+                        '${addr.formatted}\n${addr.phone}',
+                        style: const TextStyle(color: LuxuryTheme.taupe),
+                      ),
+                      tileColor: LuxuryTheme.cardDark,
                       shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(12),
+                        borderRadius: BorderRadius.circular(18),
                         side: BorderSide(
                           color: selected
-                              ? LuxuryTheme.obsidian
+                              ? LuxuryTheme.champagneGold
                               : LuxuryTheme.border,
                         ),
                       ),
                     ),
                   );
                 }),
-                const SizedBox(height: 20),
+                const SizedBox(height: 22),
                 Text(
-                  'Mock Payment Gateway',
-                  style: Theme.of(context).textTheme.titleLarge,
+                  'Payment Method (Nepal)',
+                  style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                    color: LuxuryTheme.champagneGold,
+                  ),
                 ),
-                const SizedBox(height: 8),
-                ..._paymentMethods.map(
-                  (method) {
-                    final selected = _selectedPayment == method;
-                    return Padding(
-                      padding: const EdgeInsets.only(bottom: 8),
-                      child: ListTile(
-                        onTap: () => setState(() => _selectedPayment = method),
-                        leading: Icon(
-                          selected
-                              ? Icons.radio_button_checked
-                              : Icons.radio_button_off,
+                const SizedBox(height: 10),
+                ..._paymentMethods.map((method) {
+                  final selected = _selectedPayment == method;
+                  return Padding(
+                    padding: const EdgeInsets.only(bottom: 10),
+                    child: ListTile(
+                      onTap: () => setState(() => _selectedPayment = method),
+                      leading: Icon(
+                        selected
+                            ? Icons.radio_button_checked
+                            : Icons.radio_button_off,
+                        color: selected
+                            ? LuxuryTheme.champagneGold
+                            : LuxuryTheme.taupe,
+                      ),
+                      title: Text(
+                        method,
+                        style: const TextStyle(color: LuxuryTheme.ivory),
+                      ),
+                      tileColor: LuxuryTheme.cardDark,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(18),
+                        side: BorderSide(
                           color: selected
-                              ? LuxuryTheme.obsidian
-                              : LuxuryTheme.taupe,
-                        ),
-                        title: Text(method),
-                        tileColor: Colors.white,
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(12),
-                          side: BorderSide(
-                            color: selected
-                                ? LuxuryTheme.obsidian
-                                : LuxuryTheme.border,
-                          ),
+                              ? LuxuryTheme.champagneGold
+                              : LuxuryTheme.border,
                         ),
                       ),
-                    );
-                  },
-                ),
+                    ),
+                  );
+                }),
                 const SizedBox(height: 16),
                 Container(
-                  padding: const EdgeInsets.all(16),
+                  padding: const EdgeInsets.all(18),
                   decoration: BoxDecoration(
-                    color: LuxuryTheme.warmCream,
-                    borderRadius: BorderRadius.circular(14),
+                    color: LuxuryTheme.cardDark,
+                    borderRadius: BorderRadius.circular(20),
                     border: Border.all(color: LuxuryTheme.border),
                   ),
                   child: Column(
@@ -138,21 +150,28 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                     children: [
                       const Text(
                         'Order Summary',
-                        style: TextStyle(fontWeight: FontWeight.w700),
-                      ),
-                      const SizedBox(height: 8),
-                      Text('${cart.totalCount} luxury piece(s)'),
-                      const SizedBox(height: 4),
-                      Text(
-                        'Grand Total: ${CurrencyFormatter.format(cart.grandTotal)}',
-                        style: const TextStyle(
-                          fontSize: 18,
-                          fontWeight: FontWeight.w800,
+                        style: TextStyle(
+                          fontWeight: FontWeight.w600,
+                          color: LuxuryTheme.champagneGold,
                         ),
                       ),
+                      const SizedBox(height: 8),
+                      Text(
+                        '${cart.totalCount} handcrafted piece(s)',
+                        style: const TextStyle(color: LuxuryTheme.warmCream),
+                      ),
                       const SizedBox(height: 4),
+                      Text(
+                        'Grand Total: ${CurrencyFormatter.formatNpr(cart.grandTotal)}',
+                        style: const TextStyle(
+                          fontSize: 20,
+                          fontWeight: FontWeight.w500,
+                          color: LuxuryTheme.ivory,
+                        ),
+                      ),
+                      const SizedBox(height: 6),
                       const Text(
-                        'No real payment will be processed.',
+                        'Sandbox mode — no real NPR payment will be charged.',
                         style: TextStyle(
                           fontSize: 12,
                           color: LuxuryTheme.taupe,
@@ -199,10 +218,10 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                     width: 20,
                     child: CircularProgressIndicator(
                       strokeWidth: 2,
-                      color: LuxuryTheme.ivory,
+                      color: LuxuryTheme.obsidian,
                     ),
                   )
-                : const Text('PLACE TEST ORDER IN FIREBASE'),
+                : const Text('PLACE ORDER'),
           ),
         ),
       ),
@@ -215,13 +234,16 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
   ) async {
     final name = TextEditingController();
     final street = TextEditingController();
-    final city = TextEditingController();
-    final phone = TextEditingController(text: '+1 555-0100');
+    final city = TextEditingController(text: 'Kathmandu');
+    final phone = TextEditingController(text: '+977 98');
 
     await showDialog<void>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text('Add Test Address'),
+        title: const Text(
+          'Add Delivery Address',
+          style: TextStyle(color: LuxuryTheme.champagneGold),
+        ),
         content: SingleChildScrollView(
           child: Column(
             mainAxisSize: MainAxisSize.min,
@@ -233,17 +255,21 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
               const SizedBox(height: 8),
               TextField(
                 controller: street,
-                decoration: const InputDecoration(labelText: 'Street Address'),
+                decoration: const InputDecoration(
+                  labelText: 'Tole / Street Address',
+                ),
               ),
               const SizedBox(height: 8),
               TextField(
                 controller: city,
-                decoration: const InputDecoration(labelText: 'City'),
+                decoration: const InputDecoration(labelText: 'City / District'),
               ),
               const SizedBox(height: 8),
               TextField(
                 controller: phone,
-                decoration: const InputDecoration(labelText: 'Phone'),
+                decoration: const InputDecoration(
+                  labelText: 'Phone (+977)',
+                ),
               ),
             ],
           ),
@@ -261,13 +287,15 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
               await orderVm.saveAddress(
                 ShippingAddress(
                   id: 'addr_${DateTime.now().millisecondsSinceEpoch}',
-                  label: 'Test',
+                  label: 'Nepal',
                   fullName: name.text.trim(),
                   phone: phone.text.trim(),
                   street: street.text.trim(),
-                  city: city.text.trim().isEmpty ? 'Paris' : city.text.trim(),
-                  state: 'IDF',
-                  postalCode: '75008',
+                  city: city.text.trim().isEmpty
+                      ? 'Kathmandu'
+                      : city.text.trim(),
+                  state: 'Bagmati',
+                  postalCode: '44600',
                 ),
               );
               if (ctx.mounted) Navigator.pop(ctx);

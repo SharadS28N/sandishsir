@@ -75,8 +75,8 @@ class _OrderCard extends StatelessWidget {
       margin: const EdgeInsets.only(bottom: 16),
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(14),
+        color: LuxuryTheme.cardDark,
+        borderRadius: BorderRadius.circular(18),
         border: Border.all(color: LuxuryTheme.border),
       ),
       child: Column(
@@ -95,7 +95,7 @@ class _OrderCard extends StatelessWidget {
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                 decoration: BoxDecoration(
-                  color: LuxuryTheme.warmCream,
+                  color: LuxuryTheme.cardElevated,
                   borderRadius: BorderRadius.circular(6),
                 ),
                 child: const Text(
@@ -103,7 +103,7 @@ class _OrderCard extends StatelessWidget {
                   style: TextStyle(
                     fontSize: 10,
                     fontWeight: FontWeight.w700,
-                    color: LuxuryTheme.deepGold,
+                    color: LuxuryTheme.champagneGold,
                   ),
                 ),
               ),
@@ -157,7 +157,7 @@ class _OrderCard extends StatelessWidget {
                               : Icons.radio_button_unchecked,
                           size: 18,
                           color: reached
-                              ? LuxuryTheme.obsidian
+                              ? LuxuryTheme.champagneGold
                               : LuxuryTheme.taupe,
                         ),
                         Expanded(

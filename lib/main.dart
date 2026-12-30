@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import 'core/theme/nepali_theme.dart';
+import 'core/theme/luxury_theme.dart';
 import 'data/repositories/address_repository.dart';
 import 'data/repositories/auth_repository.dart';
 import 'data/repositories/cart_repository.dart';
@@ -31,7 +31,6 @@ class MaisonAureleApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // Initialize repositories
     final authRepo = FirebaseAuthRepository();
     final catalogRepo = FirestoreCatalogRepository();
     final cartRepo = FirestoreCartRepository();
@@ -41,29 +40,21 @@ class MaisonAureleApp extends StatelessWidget {
 
     return MultiProvider(
       providers: [
-        ChangeNotifierProvider(
-          create: (_) => AuthViewModel(authRepo),
-        ),
-        ChangeNotifierProvider(
-          create: (_) => CatalogViewModel(catalogRepo),
-        ),
+        ChangeNotifierProvider(create: (_) => AuthViewModel(authRepo)),
+        ChangeNotifierProvider(create: (_) => CatalogViewModel(catalogRepo)),
         ChangeNotifierProvider(
           create: (_) => TestingConsoleViewModel(catalogRepo),
         ),
-        ChangeNotifierProvider(
-          create: (_) => CartViewModel(cartRepo),
-        ),
-        ChangeNotifierProvider(
-          create: (_) => WishlistViewModel(wishlistRepo),
-        ),
+        ChangeNotifierProvider(create: (_) => CartViewModel(cartRepo)),
+        ChangeNotifierProvider(create: (_) => WishlistViewModel(wishlistRepo)),
         ChangeNotifierProvider(
           create: (_) => OrderViewModel(orderRepo, addressRepo),
         ),
       ],
       child: MaterialApp(
         debugShowCheckedModeBanner: false,
-        title: 'Himalaya Shop',
-        theme: NepaliTheme.lightTheme,
+        title: 'Himalaya Atelier',
+        theme: LuxuryTheme.darkTheme,
         home: const _RootGate(),
       ),
     );
@@ -77,7 +68,8 @@ class _RootGate extends StatelessWidget {
   Widget build(BuildContext context) {
     if (!FirebaseBootstrapService.isInitialized) {
       return _FirebaseSetupErrorScreen(
-        message: FirebaseBootstrapService.initError ??
+        message:
+            FirebaseBootstrapService.initError ??
             'Check your Firebase app configuration and try again.',
       );
     }
@@ -85,46 +77,39 @@ class _RootGate extends StatelessWidget {
     final auth = context.watch<AuthViewModel>();
 
     if (auth.isInitializing) {
-      return Scaffold(
+      return const Scaffold(
+        backgroundColor: LuxuryTheme.obsidian,
         body: Center(
-          child: CircularProgressIndicator(
-            color: NepaliTheme.bhrikutiRed,
-          ),
+          child: CircularProgressIndicator(color: LuxuryTheme.champagneGold),
         ),
       );
     }
 
-    return auth.isSignedIn
-        ? const MainShell()
-        : const AuthScreen();
+    return auth.isSignedIn ? const MainShell() : const AuthScreen();
   }
 }
 
 class _FirebaseSetupErrorScreen extends StatelessWidget {
-  const _FirebaseSetupErrorScreen({
-    required this.message,
-  });
+  const _FirebaseSetupErrorScreen({required this.message});
 
   final String message;
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: NepaliTheme.peaceWhite,
+      backgroundColor: LuxuryTheme.obsidian,
       body: Center(
         child: Padding(
           padding: const EdgeInsets.all(32),
           child: ConstrainedBox(
-            constraints: const BoxConstraints(
-              maxWidth: 480,
-            ),
+            constraints: const BoxConstraints(maxWidth: 480),
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
                 const Icon(
                   Icons.cloud_off_outlined,
                   size: 44,
-                  color: NepaliTheme.bhrikutiRed,
+                  color: LuxuryTheme.champagneGold,
                 ),
                 const SizedBox(height: 18),
                 Text(
@@ -135,10 +120,7 @@ class _FirebaseSetupErrorScreen extends StatelessWidget {
                 const SizedBox(height: 10),
                 Text(
                   message,
-                  style: const TextStyle(
-                    color: NepaliTheme.monasteryGray,
-                    height: 1.5,
-                  ),
+                  style: const TextStyle(color: LuxuryTheme.taupe, height: 1.5),
                   textAlign: TextAlign.center,
                 ),
               ],

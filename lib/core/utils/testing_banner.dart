@@ -13,14 +13,11 @@ class TestingPhaseBanner extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       width: double.infinity,
-      padding: EdgeInsets.symmetric(
-        horizontal: 14,
-        vertical: compact ? 5 : 7,
-      ),
+      padding: EdgeInsets.symmetric(horizontal: 14, vertical: compact ? 5 : 7),
       decoration: const BoxDecoration(
-        color: LuxuryTheme.espresso,
+        color: LuxuryTheme.cardDark,
         border: Border(
-          bottom: BorderSide(color: LuxuryTheme.champagneGold, width: 0.8),
+          bottom: BorderSide(color: LuxuryTheme.border, width: 0.8),
         ),
       ),
       child: Row(

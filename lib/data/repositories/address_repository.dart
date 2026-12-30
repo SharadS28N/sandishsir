@@ -16,14 +16,14 @@ class FirestoreAddressRepository implements AddressRepository {
       : null;
 
   static const ShippingAddress defaultTestAddress = ShippingAddress(
-    id: 'default_atelier_test',
-    label: 'Atelier Test Suite',
-    fullName: 'Aarav Sharma (QA)',
-    phone: '+1 555-0192',
-    street: '742 Avenue Montaigne, Suite 4B',
-    city: 'New York',
-    state: 'NY',
-    postalCode: '10022',
+    id: 'default_nepal_test',
+    label: 'Home (Kathmandu)',
+    fullName: 'Aarav Sharma',
+    phone: '+977 9841000000',
+    street: 'Durbar Marg, Ward 1',
+    city: 'Kathmandu',
+    state: 'Bagmati',
+    postalCode: '44600',
     isDefault: true,
   );
 

@@ -8,8 +8,16 @@ import '../../viewmodels/cart_viewmodel.dart';
 import '../widgets/luxury_product_card.dart';
 import 'checkout_screen.dart';
 
+/// Dark luxury Cart screen modeled directly after the right screen in the reference:
+/// - Minimal header (menu/back, brand, bag badge)
+/// - Giant thin champagne-gold "Cart" headline + item count subtitle
+/// - Oval dark thumbnails with name, NPR price, (− qty +) stepper, and × remove
+/// - Summary row ("Free shipping + return" & large champagne-gold total with muted .00)
+/// - Pill-shaped "Order" CTA with champagne-gold circular checkmark & >>> chevrons
 class CartScreen extends StatefulWidget {
-  const CartScreen({super.key});
+  const CartScreen({super.key, this.onBack});
+
+  final VoidCallback? onBack;
 
   @override
   State<CartScreen> createState() => _CartScreenState();
@@ -17,6 +25,7 @@ class CartScreen extends StatefulWidget {
 
 class _CartScreenState extends State<CartScreen> {
   final _promoController = TextEditingController();
+  bool _showPromo = false;
 
   @override
   void dispose() {
@@ -27,333 +36,488 @@ class _CartScreenState extends State<CartScreen> {
   @override
   Widget build(BuildContext context) {
     final cart = context.watch<CartViewModel>();
+    final split = CurrencyFormatter.splitNpr(cart.grandTotal);
 
-    return Column(
-      children: [
-        AppBar(
-          title: Text('SHOPPING BAG (${cart.totalCount})'),
-          actions: [
-            if (cart.items.isNotEmpty)
-              TextButton(
-                onPressed: cart.clear,
-                child: const Text(
-                  'Clear',
-                  style: TextStyle(color: LuxuryTheme.crimson),
-                ),
-              ),
-          ],
-        ),
-        Expanded(
-          child: cart.items.isEmpty
-              ? const Center(
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Icon(
-                        Icons.shopping_bag_outlined,
-                        size: 54,
-                        color: LuxuryTheme.taupe,
-                      ),
-                      SizedBox(height: 12),
-                      Text(
-                        'Your Atelier Bag is empty',
-                        style: TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                      SizedBox(height: 6),
-                      Text(
-                        'Explore our collections to add pieces for testing.',
-                        style: TextStyle(color: LuxuryTheme.taupe, fontSize: 13),
-                      ),
-                    ],
-                  ),
-                )
-              : ListView(
-                  padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
-                  children: [
-                    ...cart.items.map(
-                      (item) => Container(
-                        margin: const EdgeInsets.only(bottom: 12),
-                        padding: const EdgeInsets.all(12),
-                        decoration: BoxDecoration(
-                          color: Colors.white,
-                          borderRadius: BorderRadius.circular(14),
-                          border: Border.all(color: LuxuryTheme.border),
-                        ),
-                        child: Row(
-                          children: [
-                            ClipRRect(
-                              borderRadius: BorderRadius.circular(10),
-                              child: SizedBox(
-                                width: 76,
-                                height: 90,
-                                child: LuxuryNetworkImage(url: item.imageUrl),
+    return Container(
+      color: LuxuryTheme.obsidian,
+      child: SafeArea(
+        bottom: false,
+        child: Column(
+          children: [
+            AtelierHeader(
+              cartCount: cart.totalCount,
+              brandName: 'Himalaya',
+              leadingIcon: widget.onBack != null
+                  ? Icons.notes_rounded
+                  : Icons.arrow_back_ios_new_rounded,
+              onLeadingTap: widget.onBack,
+            ),
+            // Cart headline
+            Padding(
+              padding: const EdgeInsets.fromLTRB(24, 12, 24, 12),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.end,
+                children: [
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          'Cart',
+                          style: Theme.of(context)
+                              .textTheme
+                              .displayLarge
+                              ?.copyWith(
+                                fontSize: 48,
+                                fontWeight: FontWeight.w200,
+                                color: LuxuryTheme.champagneGold,
                               ),
+                        ),
+                        const SizedBox(height: 4),
+                        Text(
+                          cart.totalCount == 1
+                              ? '1 item awaiting checkout'
+                              : '${cart.totalCount} items awaiting checkout',
+                          style: const TextStyle(
+                            color: LuxuryTheme.taupe,
+                            fontSize: 13.5,
+                            fontWeight: FontWeight.w300,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  if (cart.items.isNotEmpty)
+                    TextButton(
+                      onPressed: cart.clear,
+                      child: const Text(
+                        'Clear',
+                        style: TextStyle(color: LuxuryTheme.taupe),
+                      ),
+                    ),
+                ],
+              ),
+            ),
+            Expanded(
+              child: cart.items.isEmpty
+                  ? const Center(
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Icon(
+                            Icons.shopping_bag_outlined,
+                            size: 52,
+                            color: LuxuryTheme.taupe,
+                          ),
+                          SizedBox(height: 12),
+                          Text(
+                            'Your Cart is empty',
+                            style: TextStyle(
+                              fontSize: 16,
+                              fontWeight: FontWeight.w400,
+                              color: LuxuryTheme.ivory,
                             ),
-                            const SizedBox(width: 12),
-                            Expanded(
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text(
-                                    item.brand,
-                                    style: const TextStyle(
-                                      color: LuxuryTheme.deepGold,
-                                      fontSize: 10.5,
-                                      fontWeight: FontWeight.w700,
-                                      letterSpacing: 1.1,
+                          ),
+                          SizedBox(height: 6),
+                          Text(
+                            'Explore Nepali crafts to add pieces.',
+                            style: TextStyle(
+                              color: LuxuryTheme.taupe,
+                              fontSize: 13,
+                            ),
+                          ),
+                        ],
+                      ),
+                    )
+                  : ListView(
+                      padding: const EdgeInsets.fromLTRB(24, 8, 24, 16),
+                      children: [
+                        ...cart.items.map(
+                          (item) => Padding(
+                            padding: const EdgeInsets.only(bottom: 18),
+                            child: Row(
+                              children: [
+                                // Tall oval dark product thumbnail
+                                Container(
+                                  width: 82,
+                                  height: 112,
+                                  decoration: BoxDecoration(
+                                    color: LuxuryTheme.cardDark,
+                                    borderRadius: BorderRadius.circular(42),
+                                    border: Border.all(
+                                      color: LuxuryTheme.border,
                                     ),
                                   ),
-                                  const SizedBox(height: 2),
-                                  Text(
-                                    item.title,
-                                    maxLines: 2,
-                                    overflow: TextOverflow.ellipsis,
-                                    style: const TextStyle(
-                                      fontWeight: FontWeight.w600,
-                                      fontSize: 13.5,
-                                    ),
-                                  ),
-                                  const SizedBox(height: 4),
-                                  Text(
-                                    '${item.selectedSize} • ${item.selectedColor}',
-                                    style: const TextStyle(
-                                      color: LuxuryTheme.taupe,
-                                      fontSize: 12,
-                                    ),
-                                  ),
-                                  const SizedBox(height: 8),
-                                  Row(
+                                  clipBehavior: Clip.antiAlias,
+                                  child: LuxuryNetworkImage(url: item.imageUrl),
+                                ),
+                                const SizedBox(width: 18),
+                                Expanded(
+                                  child: Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
                                     children: [
-                                      Text(
-                                        CurrencyFormatter.format(item.lineTotal),
-                                        style: const TextStyle(
-                                          fontWeight: FontWeight.w700,
-                                          fontSize: 15,
-                                        ),
-                                      ),
-                                      const Spacer(),
-                                      _qtyButton(
-                                        Icons.remove,
-                                        () => cart.updateQuantity(
-                                          item.id,
-                                          item.quantity - 1,
-                                        ),
-                                      ),
-                                      Padding(
-                                        padding: const EdgeInsets.symmetric(
-                                          horizontal: 10,
-                                        ),
-                                        child: Text(
-                                          '${item.quantity}',
-                                          style: const TextStyle(
-                                            fontWeight: FontWeight.w700,
+                                      Row(
+                                        children: [
+                                          Expanded(
+                                            child: Text(
+                                              item.title,
+                                              maxLines: 1,
+                                              overflow: TextOverflow.ellipsis,
+                                              style: const TextStyle(
+                                                color: LuxuryTheme.warmCream,
+                                                fontSize: 14,
+                                                fontWeight: FontWeight.w400,
+                                              ),
+                                            ),
                                           ),
+                                          IconButton(
+                                            constraints: const BoxConstraints(),
+                                            padding: EdgeInsets.zero,
+                                            tooltip: 'Remove item',
+                                            onPressed: () =>
+                                                cart.removeItem(item.id),
+                                            icon: const Icon(
+                                              Icons.close_rounded,
+                                              size: 18,
+                                              color: LuxuryTheme.taupe,
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                      const SizedBox(height: 2),
+                                      Text(
+                                        '${item.selectedSize} • ${item.selectedColor}',
+                                        style: const TextStyle(
+                                          color: LuxuryTheme.taupe,
+                                          fontSize: 11.5,
                                         ),
                                       ),
-                                      _qtyButton(
-                                        Icons.add,
-                                        () => cart.updateQuantity(
-                                          item.id,
-                                          item.quantity + 1,
+                                      const SizedBox(height: 6),
+                                      Text(
+                                        CurrencyFormatter.formatNpr(
+                                          item.lineTotal,
                                         ),
+                                        style: const TextStyle(
+                                          color: LuxuryTheme.ivory,
+                                          fontSize: 20,
+                                          fontWeight: FontWeight.w300,
+                                        ),
+                                      ),
+                                      const SizedBox(height: 10),
+                                      Row(
+                                        children: [
+                                          _qtyCircle(
+                                            Icons.remove,
+                                            () => cart.updateQuantity(
+                                              item.id,
+                                              item.quantity - 1,
+                                            ),
+                                          ),
+                                          Padding(
+                                            padding: const EdgeInsets.symmetric(
+                                              horizontal: 14,
+                                            ),
+                                            child: Text(
+                                              '${item.quantity}',
+                                              style: const TextStyle(
+                                                color: LuxuryTheme.ivory,
+                                                fontSize: 14,
+                                                fontWeight: FontWeight.w500,
+                                              ),
+                                            ),
+                                          ),
+                                          _qtyCircle(
+                                            Icons.add,
+                                            () => cart.updateQuantity(
+                                              item.id,
+                                              item.quantity + 1,
+                                            ),
+                                          ),
+                                        ],
                                       ),
                                     ],
                                   ),
-                                ],
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                        // Collapsible promo code card
+                        InkWell(
+                          borderRadius: BorderRadius.circular(14),
+                          onTap: () => setState(() => _showPromo = !_showPromo),
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(vertical: 8),
+                            child: Row(
+                              children: [
+                                const Icon(
+                                  Icons.local_offer_outlined,
+                                  size: 16,
+                                  color: LuxuryTheme.champagneGold,
+                                ),
+                                const SizedBox(width: 8),
+                                const Text(
+                                  'Have a Nepali promo code?',
+                                  style: TextStyle(
+                                    color: LuxuryTheme.warmCream,
+                                    fontSize: 13,
+                                  ),
+                                ),
+                                const Spacer(),
+                                Icon(
+                                  _showPromo
+                                      ? Icons.expand_less
+                                      : Icons.expand_more,
+                                  color: LuxuryTheme.taupe,
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                        if (_showPromo) ...[
+                          const SizedBox(height: 6),
+                          Container(
+                            padding: const EdgeInsets.all(14),
+                            decoration: BoxDecoration(
+                              color: LuxuryTheme.cardDark,
+                              borderRadius: BorderRadius.circular(18),
+                              border: Border.all(color: LuxuryTheme.border),
+                            ),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Row(
+                                  children: [
+                                    Expanded(
+                                      child: TextField(
+                                        controller: _promoController,
+                                        textCapitalization:
+                                            TextCapitalization.characters,
+                                        decoration: const InputDecoration(
+                                          hintText: 'NEPAL50 or HIMALAYA20',
+                                        ),
+                                      ),
+                                    ),
+                                    const SizedBox(width: 8),
+                                    ElevatedButton(
+                                      onPressed: () => cart.applyPromoCode(
+                                        _promoController.text,
+                                      ),
+                                      style: ElevatedButton.styleFrom(
+                                        minimumSize: const Size(84, 48),
+                                      ),
+                                      child: const Text('APPLY'),
+                                    ),
+                                  ],
+                                ),
+                                const SizedBox(height: 8),
+                                Wrap(
+                                  spacing: 6,
+                                  children: PromoCode.sandboxPromos.map((p) {
+                                    return ActionChip(
+                                      label: Text(p.code),
+                                      onPressed: () {
+                                        _promoController.text = p.code;
+                                        cart.applyPromoCode(p.code);
+                                      },
+                                    );
+                                  }).toList(),
+                                ),
+                                if (cart.promoError != null)
+                                  Padding(
+                                    padding: const EdgeInsets.only(top: 6),
+                                    child: Text(
+                                      cart.promoError!,
+                                      style: const TextStyle(
+                                        color: LuxuryTheme.crimson,
+                                        fontSize: 12,
+                                      ),
+                                    ),
+                                  ),
+                                if (cart.appliedPromo != null)
+                                  Padding(
+                                    padding: const EdgeInsets.only(top: 6),
+                                    child: Row(
+                                      children: [
+                                        Text(
+                                          'Applied: ${cart.appliedPromo!.code} (-${CurrencyFormatter.formatNpr(cart.promoDiscount)})',
+                                          style: const TextStyle(
+                                            color: LuxuryTheme.emerald,
+                                            fontWeight: FontWeight.w600,
+                                            fontSize: 12,
+                                          ),
+                                        ),
+                                        const Spacer(),
+                                        TextButton(
+                                          onPressed: cart.removePromo,
+                                          child: const Text('Remove'),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                              ],
+                            ),
+                          ),
+                        ],
+                      ],
+                    ),
+            ),
+            // Bottom summary & pill "Order" button
+            if (cart.items.isNotEmpty)
+              Container(
+                padding: const EdgeInsets.fromLTRB(24, 14, 24, 20),
+                decoration: const BoxDecoration(
+                  color: LuxuryTheme.obsidian,
+                  border: Border(
+                    top: BorderSide(color: LuxuryTheme.borderSoft),
+                  ),
+                ),
+                child: Column(
+                  children: [
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.end,
+                      children: [
+                        Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              cart.shippingFee == 0
+                                  ? 'Free shipping'
+                                  : 'Shipping ${CurrencyFormatter.formatNpr(cart.shippingFee)}',
+                              style: const TextStyle(
+                                color: LuxuryTheme.warmCream,
+                                fontSize: 13,
+                              ),
+                            ),
+                            const Text(
+                              '+ easy return',
+                              style: TextStyle(
+                                color: LuxuryTheme.taupe,
+                                fontSize: 12.5,
                               ),
                             ),
                           ],
                         ),
-                      ),
-                    ),
-                    const SizedBox(height: 6),
-                    Container(
-                      padding: const EdgeInsets.all(14),
-                      decoration: BoxDecoration(
-                        color: Colors.white,
-                        borderRadius: BorderRadius.circular(14),
-                        border: Border.all(color: LuxuryTheme.border),
-                      ),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          const Text(
-                            'Test Promo Code',
-                            style: TextStyle(fontWeight: FontWeight.w700),
-                          ),
-                          const SizedBox(height: 8),
-                          Row(
+                        const Spacer(),
+                        RichText(
+                          text: TextSpan(
                             children: [
-                              Expanded(
-                                child: TextField(
-                                  controller: _promoController,
-                                  textCapitalization:
-                                      TextCapitalization.characters,
-                                  decoration: const InputDecoration(
-                                    hintText: 'Try TEST50 or MAISON20',
-                                  ),
+                              TextSpan(
+                                text: split.whole,
+                                style: const TextStyle(
+                                  color: LuxuryTheme.champagneGold,
+                                  fontSize: 28,
+                                  fontWeight: FontWeight.w300,
                                 ),
                               ),
-                              const SizedBox(width: 8),
-                              ElevatedButton(
-                                onPressed: () =>
-                                    cart.applyPromoCode(_promoController.text),
-                                style: ElevatedButton.styleFrom(
-                                  minimumSize: const Size(84, 48),
+                              TextSpan(
+                                text: split.fraction,
+                                style: const TextStyle(
+                                  color: LuxuryTheme.taupe,
+                                  fontSize: 18,
+                                  fontWeight: FontWeight.w300,
                                 ),
-                                child: const Text('APPLY'),
                               ),
                             ],
                           ),
-                          const SizedBox(height: 8),
-                          Wrap(
-                            spacing: 6,
-                            children: PromoCode.sandboxPromos.map((p) {
-                              return ActionChip(
-                                label: Text(p.code),
-                                onPressed: () {
-                                  _promoController.text = p.code;
-                                  cart.applyPromoCode(p.code);
-                                },
-                              );
-                            }).toList(),
-                          ),
-                          if (cart.promoError != null)
-                            Padding(
-                              padding: const EdgeInsets.only(top: 6),
-                              child: Text(
-                                cart.promoError!,
-                                style: const TextStyle(
-                                  color: LuxuryTheme.crimson,
-                                  fontSize: 12,
-                                ),
-                              ),
-                            ),
-                          if (cart.appliedPromo != null)
-                            Padding(
-                              padding: const EdgeInsets.only(top: 6),
-                              child: Row(
-                                children: [
-                                  Text(
-                                    'Applied: ${cart.appliedPromo!.code}',
-                                    style: const TextStyle(
-                                      color: LuxuryTheme.emerald,
-                                      fontWeight: FontWeight.w700,
-                                      fontSize: 12.5,
-                                    ),
-                                  ),
-                                  const Spacer(),
-                                  TextButton(
-                                    onPressed: cart.removePromo,
-                                    child: const Text('Remove'),
-                                  ),
-                                ],
-                              ),
-                            ),
-                        ],
-                      ),
+                        ),
+                      ],
                     ),
-                    const SizedBox(height: 12),
-                    Container(
-                      padding: const EdgeInsets.all(16),
-                      decoration: BoxDecoration(
-                        color: LuxuryTheme.warmCream,
-                        borderRadius: BorderRadius.circular(14),
-                        border: Border.all(color: LuxuryTheme.border),
-                      ),
-                      child: Column(
-                        children: [
-                          _summaryRow(
-                            'Subtotal',
-                            CurrencyFormatter.format(cart.subtotal),
+                    const SizedBox(height: 18),
+                    _OrderPillButton(
+                      onTap: () {
+                        Navigator.of(context).push(
+                          MaterialPageRoute<void>(
+                            builder: (_) => const CheckoutScreen(),
                           ),
-                          if (cart.promoDiscount > 0)
-                            _summaryRow(
-                              'Promo Savings',
-                              '-${CurrencyFormatter.format(cart.promoDiscount)}',
-                              valueColor: LuxuryTheme.emerald,
-                            ),
-                          _summaryRow(
-                            'White-Glove Courier',
-                            cart.shippingFee == 0
-                                ? 'COMPLIMENTARY'
-                                : CurrencyFormatter.format(cart.shippingFee),
-                          ),
-                          const Divider(height: 20),
-                          _summaryRow(
-                            'Total (Test Sandbox)',
-                            CurrencyFormatter.format(cart.grandTotal),
-                            bold: true,
-                          ),
-                          const SizedBox(height: 14),
-                          SizedBox(
-                            width: double.infinity,
-                            child: ElevatedButton(
-                              onPressed: () {
-                                Navigator.of(context).push(
-                                  MaterialPageRoute<void>(
-                                    builder: (_) => const CheckoutScreen(),
-                                  ),
-                                );
-                              },
-                              child: const Text('PROCEED TO TEST CHECKOUT'),
-                            ),
-                          ),
-                        ],
-                      ),
+                        );
+                      },
                     ),
                   ],
                 ),
+              ),
+          ],
         ),
-      ],
-    );
-  }
-
-  Widget _qtyButton(IconData icon, VoidCallback onTap) {
-    return InkWell(
-      onTap: onTap,
-      borderRadius: BorderRadius.circular(6),
-      child: Container(
-        padding: const EdgeInsets.all(4),
-        decoration: BoxDecoration(
-          border: Border.all(color: LuxuryTheme.border),
-          borderRadius: BorderRadius.circular(6),
-        ),
-        child: Icon(icon, size: 16),
       ),
     );
   }
 
-  Widget _summaryRow(
-    String label,
-    String value, {
-    bool bold = false,
-    Color? valueColor,
-  }) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 4),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          Text(
-            label,
-            style: TextStyle(
-              fontWeight: bold ? FontWeight.w700 : FontWeight.w500,
-              fontSize: bold ? 15 : 13.5,
+  Widget _qtyCircle(IconData icon, VoidCallback onTap) {
+    return InkWell(
+      onTap: onTap,
+      customBorder: const CircleBorder(),
+      child: Container(
+        width: 28,
+        height: 28,
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          border: Border.all(color: LuxuryTheme.border),
+          color: LuxuryTheme.cardDark,
+        ),
+        child: Icon(icon, size: 15, color: LuxuryTheme.warmCream),
+      ),
+    );
+  }
+}
+
+class _OrderPillButton extends StatelessWidget {
+  const _OrderPillButton({required this.onTap});
+
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        height: 60,
+        padding: const EdgeInsets.symmetric(horizontal: 6),
+        decoration: BoxDecoration(
+          color: LuxuryTheme.cardDark,
+          borderRadius: BorderRadius.circular(36),
+          border: Border.all(color: LuxuryTheme.border),
+        ),
+        child: Row(
+          children: [
+            Container(
+              width: 48,
+              height: 48,
+              decoration: const BoxDecoration(
+                color: LuxuryTheme.champagneGold,
+                shape: BoxShape.circle,
+              ),
+              child: const Icon(
+                Icons.check_rounded,
+                color: LuxuryTheme.obsidian,
+                size: 22,
+              ),
             ),
-          ),
-          Text(
-            value,
-            style: TextStyle(
-              fontWeight: bold ? FontWeight.w800 : FontWeight.w600,
-              fontSize: bold ? 17 : 13.5,
-              color: valueColor ?? LuxuryTheme.obsidian,
+            const Expanded(
+              child: Text(
+                'Order',
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  color: LuxuryTheme.ivory,
+                  fontSize: 15,
+                  fontWeight: FontWeight.w400,
+                  letterSpacing: 0.6,
+                ),
+              ),
             ),
-          ),
-        ],
+            const Padding(
+              padding: EdgeInsets.only(right: 16),
+              child: Text(
+                '>>>',
+                style: TextStyle(
+                  color: LuxuryTheme.taupe,
+                  fontSize: 13,
+                  letterSpacing: 2,
+                ),
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

@@ -33,9 +33,10 @@ class ProfileScreen extends StatelessWidget {
           padding: const EdgeInsets.all(18),
           decoration: BoxDecoration(
             gradient: const LinearGradient(
-              colors: [LuxuryTheme.obsidian, LuxuryTheme.espresso],
+              colors: [LuxuryTheme.cardElevated, LuxuryTheme.cardDark],
             ),
-            borderRadius: BorderRadius.circular(16),
+            borderRadius: BorderRadius.circular(20),
+            border: Border.all(color: LuxuryTheme.border),
           ),
           child: Row(
             children: [

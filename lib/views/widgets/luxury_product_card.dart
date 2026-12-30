@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import '../../core/theme/nepali_theme.dart';
+import '../../core/theme/luxury_theme.dart';
 import '../../core/utils/currency_formatter.dart';
 import '../../data/models/product.dart';
 import '../../viewmodels/wishlist_viewmodel.dart';
@@ -12,7 +12,7 @@ class LuxuryNetworkImage extends StatelessWidget {
     super.key,
     required this.url,
     this.fit = BoxFit.cover,
-    this.monogram = 'MA',
+    this.monogram = 'HA',
   });
 
   final String url;
@@ -28,14 +28,14 @@ class LuxuryNetworkImage extends StatelessWidget {
       loadingBuilder: (context, child, progress) {
         if (progress == null) return child;
         return Container(
-          color: NepaliTheme.peaceWhite,
+          color: LuxuryTheme.cardDark,
           child: const Center(
             child: SizedBox(
-              width: 20,
-              height: 20,
+              width: 18,
+              height: 18,
               child: CircularProgressIndicator(
-                strokeWidth: 1.6,
-                color: NepaliTheme.nepaliGold,
+                strokeWidth: 1.4,
+                color: LuxuryTheme.champagneGold,
               ),
             ),
           ),
@@ -48,22 +48,108 @@ class LuxuryNetworkImage extends StatelessWidget {
   Widget _fallback() {
     return Container(
       decoration: const BoxDecoration(
-        gradient: LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [NepaliTheme.deepSlate, NepaliTheme.bhrikutiRed],
+        gradient: RadialGradient(
+          center: Alignment(0, -0.15),
+          radius: 0.9,
+          colors: [Color(0xFF332B21), LuxuryTheme.cardDark],
         ),
       ),
       child: Center(
         child: Text(
           monogram,
           style: const TextStyle(
-            color: NepaliTheme.nepaliGold,
-            fontSize: 24,
-            fontWeight: FontWeight.w700,
-            letterSpacing: 4,
+            color: LuxuryTheme.champagneGold,
+            fontSize: 22,
+            fontWeight: FontWeight.w300,
+            letterSpacing: 5,
           ),
         ),
+      ),
+    );
+  }
+}
+
+/// Top minimalist header matching the reference design:
+/// left icon button, centered brand wordmark, right shopping bag with gold badge.
+class AtelierHeader extends StatelessWidget {
+  const AtelierHeader({
+    super.key,
+    required this.cartCount,
+    this.onLeadingTap,
+    this.leadingIcon = Icons.notes_rounded,
+    this.onBagTap,
+    this.brandName = 'Himalaya',
+  });
+
+  final int cartCount;
+  final VoidCallback? onLeadingTap;
+  final IconData leadingIcon;
+  final VoidCallback? onBagTap;
+  final String brandName;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+      child: Row(
+        children: [
+          IconButton(
+            onPressed: onLeadingTap,
+            icon: Icon(leadingIcon, color: LuxuryTheme.ivory, size: 22),
+          ),
+          Expanded(
+            child: Text(
+              brandName,
+              textAlign: TextAlign.center,
+              style: const TextStyle(
+                color: LuxuryTheme.ivory,
+                fontSize: 15,
+                fontWeight: FontWeight.w400,
+                letterSpacing: 1.1,
+              ),
+            ),
+          ),
+          InkWell(
+            onTap: onBagTap,
+            borderRadius: BorderRadius.circular(24),
+            child: Padding(
+              padding: const EdgeInsets.all(8),
+              child: Stack(
+                clipBehavior: Clip.none,
+                children: [
+                  const Icon(
+                    Icons.shopping_bag_outlined,
+                    color: LuxuryTheme.ivory,
+                    size: 22,
+                  ),
+                  if (cartCount > 0)
+                    Positioned(
+                      top: -4,
+                      left: -7,
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 5,
+                          vertical: 1,
+                        ),
+                        decoration: const BoxDecoration(
+                          color: LuxuryTheme.champagneGold,
+                          shape: BoxShape.circle,
+                        ),
+                        child: Text(
+                          '$cartCount',
+                          style: const TextStyle(
+                            color: LuxuryTheme.obsidian,
+                            fontSize: 10,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                      ),
+                    ),
+                ],
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }
@@ -90,9 +176,13 @@ class LuxuryProductCard extends StatelessWidget {
       },
       child: Container(
         decoration: BoxDecoration(
-          color: NepaliTheme.peaceWhite,
-          borderRadius: BorderRadius.circular(16),
-          border: Border.all(color: NepaliTheme.border),
+          gradient: const LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [LuxuryTheme.cardElevated, LuxuryTheme.cardDark],
+          ),
+          borderRadius: BorderRadius.circular(26),
+          border: Border.all(color: LuxuryTheme.border),
         ),
         clipBehavior: Clip.antiAlias,
         child: Column(
@@ -103,37 +193,52 @@ class LuxuryProductCard extends StatelessWidget {
                 fit: StackFit.expand,
                 children: [
                   LuxuryNetworkImage(url: product.imageUrl),
+                  DecoratedBox(
+                    decoration: BoxDecoration(
+                      gradient: LinearGradient(
+                        begin: Alignment.topCenter,
+                        end: Alignment.bottomCenter,
+                        colors: [
+                          Colors.transparent,
+                          Colors.black.withValues(alpha: 0.45),
+                        ],
+                      ),
+                    ),
+                  ),
                   if (product.badge != null)
                     Positioned(
-                      top: 8,
-                      left: 8,
+                      top: 10,
+                      left: 10,
                       child: Container(
                         padding: const EdgeInsets.symmetric(
                           horizontal: 8,
-                          vertical: 4,
+                          vertical: 3,
                         ),
                         decoration: BoxDecoration(
-                          color: product.isFlashDeal
-                              ? NepaliTheme.bhrikutiRed
-                              : NepaliTheme.nepaliGold.withValues(alpha: 0.88),
-                          borderRadius: BorderRadius.circular(6),
+                          color: LuxuryTheme.obsidian.withValues(alpha: 0.78),
+                          borderRadius: BorderRadius.circular(20),
+                          border: Border.all(
+                            color: LuxuryTheme.champagneGold.withValues(
+                              alpha: 0.45,
+                            ),
+                          ),
                         ),
                         child: Text(
                           product.badge!,
                           style: const TextStyle(
-                            color: NepaliTheme.peaceWhite,
-                            fontSize: 9.5,
-                            fontWeight: FontWeight.w700,
+                            color: LuxuryTheme.champagneGold,
+                            fontSize: 9,
+                            fontWeight: FontWeight.w600,
                             letterSpacing: 0.8,
                           ),
                         ),
                       ),
                     ),
                   Positioned(
-                    top: 6,
-                    right: 6,
+                    top: 8,
+                    right: 8,
                     child: Material(
-                      color: NepaliTheme.peaceWhite.withValues(alpha: 0.92),
+                      color: LuxuryTheme.obsidian.withValues(alpha: 0.72),
                       shape: const CircleBorder(),
                       child: InkWell(
                         customBorder: const CircleBorder(),
@@ -144,10 +249,10 @@ class LuxuryProductCard extends StatelessWidget {
                             saved
                                 ? Icons.favorite_rounded
                                 : Icons.favorite_border_rounded,
-                            size: 18,
+                            size: 16,
                             color: saved
-                                ? NepaliTheme.bhrikutiRed
-                                : NepaliTheme.textSecondary,
+                                ? LuxuryTheme.champagneGold
+                                : LuxuryTheme.warmCream,
                           ),
                         ),
                       ),
@@ -157,7 +262,7 @@ class LuxuryProductCard extends StatelessWidget {
               ),
             ),
             Padding(
-              padding: const EdgeInsets.fromLTRB(10, 10, 10, 10),
+              padding: const EdgeInsets.fromLTRB(12, 10, 12, 12),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -169,24 +274,24 @@ class LuxuryProductCard extends StatelessWidget {
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: const TextStyle(
-                            color: NepaliTheme.bhrikutiRed,
-                            fontSize: 10,
-                            fontWeight: FontWeight.w700,
-                            letterSpacing: 1.1,
+                            color: LuxuryTheme.mutedGold,
+                            fontSize: 9.5,
+                            fontWeight: FontWeight.w600,
+                            letterSpacing: 1.0,
                           ),
                         ),
                       ),
                       const Icon(
                         Icons.star_rounded,
-                        size: 13,
-                        color: NepaliTheme.nepaliGold,
+                        size: 12,
+                        color: LuxuryTheme.champagneGold,
                       ),
                       const SizedBox(width: 2),
                       Text(
                         product.rating.toStringAsFixed(1),
                         style: const TextStyle(
-                          fontSize: 11,
-                          fontWeight: FontWeight.w600,
+                          fontSize: 10.5,
+                          color: LuxuryTheme.warmCream,
                         ),
                       ),
                     ],
@@ -198,9 +303,9 @@ class LuxuryProductCard extends StatelessWidget {
                     overflow: TextOverflow.ellipsis,
                     style: const TextStyle(
                       fontSize: 13,
-                      fontWeight: FontWeight.w600,
+                      fontWeight: FontWeight.w500,
                       height: 1.25,
-                      color: NepaliTheme.bhrikutiRed,
+                      color: LuxuryTheme.ivory,
                     ),
                   ),
                   const SizedBox(height: 6),
@@ -208,31 +313,26 @@ class LuxuryProductCard extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.baseline,
                     textBaseline: TextBaseline.alphabetic,
                     children: [
-                      Text(
-                        CurrencyFormatter.formatNpr(product.price),
-                        style: const TextStyle(
-                          fontSize: 14.5,
-                          fontWeight: FontWeight.w700,
-                          color: NepaliTheme.bhrikutiRed,
+                      Flexible(
+                        child: Text(
+                          CurrencyFormatter.formatNpr(product.price),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: const TextStyle(
+                            fontSize: 13,
+                            fontWeight: FontWeight.w600,
+                            color: LuxuryTheme.champagneGold,
+                          ),
                         ),
                       ),
                       if (discount > 0) ...[
-                        const SizedBox(width: 6),
-                        Text(
-                          CurrencyFormatter.formatNpr(product.mrp),
-                          style: const TextStyle(
-                            fontSize: 11,
-                            color: NepaliTheme.textSecondary,
-                            decoration: TextDecoration.lineThrough,
-                          ),
-                        ),
-                        const SizedBox(width: 4),
+                        const SizedBox(width: 5),
                         Text(
                           '-$discount%',
                           style: const TextStyle(
-                            fontSize: 10.5,
-                            fontWeight: FontWeight.w700,
-                            color: NepaliTheme.nepaliGold,
+                            fontSize: 10,
+                            fontWeight: FontWeight.w600,
+                            color: LuxuryTheme.emerald,
                           ),
                         ),
                       ],

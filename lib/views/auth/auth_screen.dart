@@ -86,7 +86,7 @@ class _AuthScreenState extends State<AuthScreen> {
     final auth = context.watch<AuthViewModel>();
 
     return Scaffold(
-      backgroundColor: LuxuryTheme.ivory,
+      backgroundColor: LuxuryTheme.obsidian,
       body: LayoutBuilder(
         builder: (context, constraints) {
           final isWide = constraints.maxWidth >= 900;
@@ -123,7 +123,7 @@ class _AuthScreenState extends State<AuthScreen> {
                                     ),
                                     alignment: Alignment.center,
                                     child: const Text(
-                                      'MA',
+                                      'HA',
                                       style: TextStyle(
                                         color: LuxuryTheme.champagneGold,
                                         fontWeight: FontWeight.w700,
@@ -132,7 +132,7 @@ class _AuthScreenState extends State<AuthScreen> {
                                   ),
                                   const SizedBox(width: 14),
                                   const Text(
-                                    'MAISON AURÈLE',
+                                    'HIMALAYA ATELIER',
                                     style: TextStyle(
                                       color: LuxuryTheme.ivory,
                                       letterSpacing: 3,
@@ -192,23 +192,25 @@ class _AuthScreenState extends State<AuthScreen> {
                                     decoration: BoxDecoration(
                                       shape: BoxShape.circle,
                                       border: Border.all(
-                                        color: LuxuryTheme.obsidian,
+                                        color: LuxuryTheme.champagneGold,
                                       ),
                                     ),
                                     alignment: Alignment.center,
                                     child: const Text(
-                                      'MA',
+                                      'HA',
                                       style: TextStyle(
                                         fontSize: 12,
+                                        color: LuxuryTheme.champagneGold,
                                         fontWeight: FontWeight.w700,
                                       ),
                                     ),
                                   ),
                                   const SizedBox(width: 12),
                                   const Text(
-                                    'MAISON AURÈLE',
+                                    'HIMALAYA ATELIER',
                                     style: TextStyle(
                                       letterSpacing: 2.2,
+                                      color: LuxuryTheme.ivory,
                                       fontWeight: FontWeight.w700,
                                       fontSize: 12,
                                     ),
@@ -225,7 +227,7 @@ class _AuthScreenState extends State<AuthScreen> {
                             const SizedBox(height: 8),
                             Text(
                               _isSignUp
-                                  ? 'Join Maison Aurèle and begin your collection.'
+                                  ? 'Join Himalaya Atelier and discover handcrafted Nepali goods.'
                                   : 'Sign in to continue to your collection.',
                               style: const TextStyle(
                                 color: LuxuryTheme.taupe,
@@ -404,7 +406,7 @@ class _AuthScreenState extends State<AuthScreen> {
                                 Text(
                                   _isSignUp
                                       ? 'Already have an account?'
-                                      : 'New to Maison Aurèle?',
+                                      : 'New to Himalaya Atelier?',
                                   style: const TextStyle(
                                     color: LuxuryTheme.taupe,
                                   ),
@@ -420,7 +422,7 @@ class _AuthScreenState extends State<AuthScreen> {
                                   child: Text(
                                     _isSignUp ? 'Sign in' : 'Create account',
                                     style: const TextStyle(
-                                      color: LuxuryTheme.obsidian,
+                                      color: LuxuryTheme.champagneGold,
                                       fontWeight: FontWeight.w700,
                                     ),
                                   ),
